@@ -43,7 +43,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 .m{background:var(--bubble);border-radius:10px;padding:6px 9px;opacity:0;animation:slide 14s infinite}
 .m.img{height:48px;background:linear-gradient(135deg,var(--acc),var(--ok));color:#fff;display:flex;align-items:center;justify-content:center;animation-delay:.6s}
 @keyframes slide{0%,40%{opacity:0;transform:translateX(30px)}48%,92%{opacity:1;transform:none}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.b,.m{opacity:1!important}}
+#mo{display:none;margin-top:16px;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){:root:not(.motion) *{animation:none!important}:root:not(.motion) .b,:root:not(.motion) .m{opacity:1!important}#mo{display:inline-block}}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -51,6 +52,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <header>
 <h1>Telegram AI &amp; automation bots</h1>
 <p>Three freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
+<button id="mo" type="button" onclick="document.documentElement.classList.add('motion');window.startMotion&&window.startMotion();this.remove()">▶ Play animations</button>
 </header>
 <main>
 <article class="card">
@@ -89,7 +91,9 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <script>
 (function(){
  var c=document.getElementById('rag');
- if(!window.THREE||matchMedia('(prefers-reduced-motion:reduce)').matches){document.getElementById('fb').style.display='block';c.style.display='none';return;}
+ var fb=document.getElementById('fb'),started=false;
+ if(!window.THREE){fb.style.display='block';c.style.display='none';return;}
+ function go(){ if(started)return;started=true;fb.style.display='none';c.style.display='block';
  var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,2,.1,100);cam.position.z=9;
  function sz(){var w=c.parentNode.clientWidth,h=c.parentNode.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
@@ -108,6 +112,9 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
   });
   ret.scale.setScalar(1+Math.sin(t*6)*.08);
   r.render(s,cam);requestAnimationFrame(loop);})();
+ }
+ window.startMotion=go;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fb.style.display='block';c.style.display='none';}else{go();}
 })();
 </script>
 </body>
