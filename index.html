@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js"</script>
 <title>Freelance Portfolio · Telegram AI Bots</title>
 <meta name="description" content="Animated showcase of Telegram bot projects: FAQ bot, RAG bot and scheduled daily updates. Demo data only.">
 <style>
@@ -51,7 +52,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 /* Daily */
 .daily{display:flex;flex-direction:column;padding:10px;gap:8px}
 .top{display:flex;gap:10px;align-items:center}
-.clk{width:84px;height:84px;flex:none;position:relative}
+.clk{width:72px;height:72px;flex:none;position:relative}
 .clk svg{width:100%;height:100%;overflow:visible}
 .ring{fill:none;stroke:var(--acc);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .clk.fire .ring{animation:fire .9s ease-out}
@@ -65,12 +66,41 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 .dchat{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:6px;justify-content:flex-end;padding:2px}
 .tk{font-size:10px;color:var(--mute);margin-left:6px}
 .tk.rd{color:var(--acc)}
-.pic{width:150px;height:56px;border-radius:8px;background:linear-gradient(110deg,var(--acc),var(--ok),var(--acc));background-size:200% 100%;animation:shim 2s linear infinite;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
-@keyframes shim{to{background-position:-200% 0}}
 .log{font:10.5px ui-monospace,monospace;color:var(--mute);height:46px;overflow:hidden;border-top:1px solid var(--line);padding-top:4px}
 .log div{animation:ln .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .log b{color:var(--ok);font-weight:600}
 @keyframes ln{from{opacity:0;transform:translateY(6px)}}
+/* page polish */
+h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hg 9s linear infinite}
+@keyframes hg{to{background-position:-300% 0}}
+.js .card{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,border-color .3s,box-shadow .3s}
+.js .card.show{opacity:1;transform:none}
+.js .card:nth-child(2){transition-delay:.12s,.12s,0s,0s}.js .card:nth-child(3){transition-delay:.24s,.24s,0s,0s}
+.card.show:hover{border-color:var(--acc);box-shadow:0 10px 34px rgba(77,163,255,.14)}
+/* FAQ input + meter */
+.inp{display:flex;align-items:center;justify-content:space-between;margin:0 10px 10px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12px;min-height:32px}
+.inp span:empty::before{content:"Message";color:var(--mute)}
+.inp span.typing::after{content:"";display:inline-block;width:1px;height:13px;background:var(--acc);margin-left:1px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.send{font-style:normal;color:var(--acc);transition:transform .25s}
+.send.go{transform:translateX(8px) scale(1.35)}
+.meter{display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--mute);font-size:10px}
+.meter b{min-width:28px;text-align:right;color:var(--text)}
+.bar{flex:1;height:5px;border-radius:9px;background:var(--line);position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .6s ease,background .3s}
+.bar u{position:absolute;left:60%;top:-3px;width:1px;height:11px;background:var(--mute)}
+/* Daily countdown + banner */
+.cd{display:flex;align-items:center;gap:8px;font:600 11px ui-monospace,monospace;color:var(--text)}
+.cd span{white-space:nowrap}
+.bar2{flex:1;height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok))}
+.pic{width:150px;height:44px;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(180deg,#27406b,#d99a3a 88%)}
+.pic b{position:absolute;display:block}
+.pic .sun{left:62%;width:18px;height:18px;border-radius:50%;background:#ffe08a;bottom:-26px;animation:rise 2.4s ease-out forwards;box-shadow:0 0 14px #ffe08a}
+@keyframes rise{to{bottom:12px}}
+.pic .hill{bottom:-16px;left:-12%;width:70%;height:30px;border-radius:50%;background:#1c6b55}
+.pic .h2{left:auto;right:-14%;width:66%;background:#14523f}
+.pic em{position:absolute;left:8px;top:5px;font-size:10px;font-style:normal;color:#fff;opacity:.9}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -86,11 +116,13 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <div class="demo faq" aria-label="Animated FAQ bot demo">
 <div class="docpane" id="fdoc">
 <div class="dh"><span>📄 <b>FAQ document</b></span><span>logged <b id="fcnt">0</b> · answered <b id="fans">0</b></span></div>
+<div class="meter"><span>match</span><div class="bar"><i id="fbar"></i><u></u></div><b id="fsc">–</b></div>
 <div class="ln" data-k="hours">Opening hours: 9:00–17:00, Mon–Fri</div>
 <div class="ln" data-k="ship">Shipping takes 2–4 business days</div>
 <div class="ln" data-k="ret">Returns accepted within 30 days</div>
 </div>
 <div class="chatpane" id="fchat"></div>
+<div class="inp"><span id="finp"></span><i class="send" id="fsend">➤</i></div>
 </div>
 <p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
@@ -122,7 +154,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <div class="sr"><span>09:00 · Weekly offer</span></div>
 <div class="sr"><span>09:00 · Reminder</span></div></div>
 </div>
-<div class="dt" style="position:static;text-align:left" id="dtime">08:57</div>
+<div class="cd"><span id="dtime">08:57</span><div class="bar2"><i id="dbar"></i></div></div>
 <div class="dchat" id="dchat"></div>
 <div class="log" id="dlog"></div>
 </div>
@@ -134,14 +166,18 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 </main>
 <footer>All demos use invented sample content.</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var cards=[].slice.call(document.querySelectorAll('.card'));
+if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('show');ro.unobserve(x.target);}})},{threshold:.12});cards.forEach(function(c){ro.observe(c)});}
+else cards.forEach(function(c){c.classList.add('show')});
 function bubble(box,cls,html){var d=document.createElement('div');d.className='bb '+cls;d.innerHTML=html||'';box.appendChild(d);while(box.children.length>6)box.removeChild(box.firstChild);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in')})});return d;}
 async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i++){el.textContent+=txt[i];await sleep(ms||22);}}
 
 /* ---------- FAQ bot ---------- */
 (async function(){
- var chat=document.getElementById('fchat'),lines=[].slice.call(document.querySelectorAll('#fdoc .ln')),cnt=document.getElementById('fcnt'),ans=document.getElementById('fans');
+ var inp=document.getElementById('finp'),snd=document.getElementById('fsend'),bar=document.getElementById('fbar'),sc=document.getElementById('fsc'),chat=document.getElementById('fchat'),lines=[].slice.call(document.querySelectorAll('#fdoc .ln')),cnt=document.getElementById('fcnt'),ans=document.getElementById('fans');
  var Q=[
   {q:"When are you open?",k:"hours",a:"We are open 9:00–17:00, Monday to Friday."},
   {q:"How long does shipping take?",k:"ship",a:"Shipping takes 2–4 business days."},
@@ -153,7 +189,10 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
   chat.innerHTML='';
   for(var qi=0;qi<Q.length;qi++){
    var q=Q[qi];
-   bubble(chat,'q',q.q);await sleep(600);
+   bar.style.width='0%';sc.textContent='–';
+   inp.className='typing';await typeInto(inp,q.q,32);await sleep(250);
+   snd.classList.add('go');await sleep(220);snd.classList.remove('go');inp.className='';inp.textContent='';
+   bubble(chat,'q',q.q);await sleep(500);
    var a=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');
    var hit=false;
    for(var li=0;li<lines.length;li++){
@@ -161,7 +200,9 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
     if(l.dataset.k===q.k){l.classList.add('hit');hit=true;break;}
    }
    if(!hit)lines.forEach(function(x){x.classList.add('miss')});
-   await sleep(350);
+   var score=hit?(0.88+Math.random()*.08):(0.22+Math.random()*.12);
+   bar.style.background=hit?'var(--ok)':'var(--amber)';bar.style.width=Math.round(score*100)+'%';sc.textContent=score.toFixed(2);
+   await sleep(450);
    a.innerHTML='<span class="t"></span><em class="chip"></em>';
    if(!hit)a.classList.add('unk');
    await typeInto(a.querySelector('.t'),q.a,20);
@@ -176,11 +217,11 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
 
 /* ---------- Daily update bot ---------- */
 (async function(){
- var chat=document.getElementById('dchat'),log=document.getElementById('dlog'),clk=document.getElementById('dclk'),dt=document.getElementById('dtime');
+ var chat=document.getElementById('dchat'),log=document.getElementById('dlog'),clk=document.getElementById('dclk'),dt=document.getElementById('dtime'),dbar=document.getElementById('dbar');
  var rows=[].slice.call(document.querySelectorAll('.sr')),hh=document.getElementById('hh'),hm=document.getElementById('hm');
  var msgs=["Good morning! Today's tip: plan your top 3 tasks ☀️","This week's offer is live. Tap to see details 🎁","Reminder: team check-in at 11:00 ⏰"];
  function setClock(m){var h=(m/60)%12,mn=m%60;hh.setAttribute('transform','rotate('+(h*30)+' 50 50)');hm.setAttribute('transform','rotate('+(mn*6)+' 50 50)');
-  var H=Math.floor(m/60)%24,M=Math.floor(mn);dt.textContent=(H<10?'0':'')+H+':'+(M<10?'0':'')+M+'  next dispatch 09:00';}
+  var H=Math.floor(m/60)%24,M=Math.floor(mn);dt.textContent=m>=540?'09:00 · dispatching':(H<10?'0':'')+H+':'+(M<10?'0':'')+M+' → 09:00';dbar.style.width=Math.max(0,Math.min(100,(m-537)/3*100))+'%';}
  function addLog(h){var d=document.createElement('div');d.innerHTML=h;log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild);}
  var n=0;
  while(true){
@@ -193,7 +234,7 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
   var m=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');await sleep(700);
   m.innerHTML='<span class="t"></span><span class="tk">✓</span>';
   await typeInto(m.querySelector('.t'),msgs[i],18);
-  var p=bubble(chat,'a','<div class="pic">image · daily banner</div><span class="tk">✓</span>');
+  var p=bubble(chat,'a','<div class="pic"><b class="sun"></b><b class="hill"></b><b class="hill h2"></b><em>daily banner</em></div><span class="tk">✓</span>');
   await sleep(700);
   [m,p].forEach(function(b){var t=b.querySelector('.tk');t.textContent='✓✓';t.classList.add('rd');});
   rows[i].classList.remove('on');rows[i].classList.add('sent');
@@ -207,7 +248,7 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
  var c=document.getElementById('rag'),cap=document.getElementById('ragcap'),fb=document.getElementById('fb');
  if(!window.THREE){fb.style.display='block';c.style.display='none';return;}
  var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
- r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
  var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);
  var baseZ=12;
  function sz(){var p=c.parentNode,w=p.clientWidth,h=p.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();baseZ=Math.max(9,12.5/(0.93*cam.aspect));}
@@ -238,6 +279,7 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
  s.add(pts);
  /* query, ring, lines */
  var qm=new THREE.Mesh(new THREE.SphereGeometry(.24,16,16),new THREE.MeshBasicMaterial({color:CY}));s.add(qm);
+ var halo=new THREE.Mesh(new THREE.SphereGeometry(.55,16,16),new THREE.MeshBasicMaterial({color:CY,transparent:true,opacity:.16,depthWrite:false}));s.add(halo);
  var ring=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:CY,transparent:true,opacity:0,side:THREE.DoubleSide}));s.add(ring);
  var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(24),3));
  var lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3fb68b,transparent:true,opacity:0}));s.add(lines);
@@ -248,7 +290,7 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
  var pk=[];for(var i=0;i<4;i++){var q=new THREE.Mesh(new THREE.SphereGeometry(.13,10,10),new THREE.MeshBasicMaterial({color:WH}));q.visible=false;s.add(q);pk.push(q);}
  var pa=new THREE.Mesh(new THREE.SphereGeometry(.13,10,10),new THREE.MeshBasicMaterial({color:WH}));pa.visible=false;s.add(pa);
  /* timeline */
- var T=7.5,last=-1,known=true,qPos=new THREE.Vector3(),nb=[],hit=false,capTxt='',clock=new THREE.Clock();
+ var acc=0,vis=true,T=7.5,last=-1,known=true,qPos=new THREE.Vector3(),nb=[],hit=false,capTxt='',clock=new THREE.Clock();
  function P(i){return new THREE.Vector3(pos[i*3],pos[i*3+1],pos[i*3+2]);}
  function reset(){
   nb=[];hit=false;
@@ -258,14 +300,17 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
   nb=known?idx.slice(0,4):[];
  }
  function setCap(t){if(t!==capTxt){capTxt=t;cap.textContent=t;}}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting},{threshold:0}).observe(c);
  (function frame(){
-  var e=clock.getElapsedTime(),cyc=Math.floor(e/T),t=e-cyc*T;
+  var dlt=clock.getDelta();if(!vis||document.hidden){requestAnimationFrame(frame);return;}acc+=Math.min(dlt,.1);
+  var e=acc,cyc=Math.floor(e/T),t=e-cyc*T;
   if(cyc!==last){last=cyc;known=cyc%2===0;qPos.copy(known?KP:UP);reset();}
   var fade=1-ease((t-6.7)/.8);
   /* query */
   qm.position.copy(QS).lerp(qPos,ease((t-1.2)/1.3));
   qm.scale.setScalar(ease(t/.6)*fade);
   qm.material.color.set(known?CY:AM).lerp(WH,t<2.5?0:0);
+  halo.position.copy(qm.position);halo.scale.setScalar(qm.scale.x*(1+.25*Math.sin(e*6)));halo.material.color.set(known?CY:AM);
   /* ring */
   if(t>2.5&&t<3.7){var u=(t-2.5)/1.2;ring.position.copy(qPos);ring.scale.setScalar(.2+u*2.2);ring.material.opacity=(1-u)*.8;ring.material.color.set(known?CY:AM);ring.lookAt(cam.position);}else ring.material.opacity=0;
   /* hit */
@@ -296,6 +341,5 @@ async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i+
  })();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="void 0"></script>
 </body>
 </html>
