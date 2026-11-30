@@ -184,6 +184,7 @@ if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(en
 else cards.forEach(function(c){c.classList.add('show')});
 function bubble(box,cls,html){var d=document.createElement('div');d.className='bb '+cls;d.innerHTML=html||'';box.appendChild(d);while(box.children.length>6)box.removeChild(box.firstChild);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in')})});return d;}
 async function typeInto(el,txt,ms){el.textContent='';for(var i=0;i<txt.length;i++){el.textContent+=txt[i];await sleep(ms||22);}}
+function flipIn(el,from){if(!el||!el.animate||!from)return Promise.resolve();var a=from.getBoundingClientRect(),b=el.getBoundingClientRect();var dx=a.left+a.width/2-(b.left+b.width/2),dy=a.top+a.height/2-(b.top+b.height/2);return el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.85)',opacity:.4},{transform:'none',opacity:1}],{duration:550,easing:'cubic-bezier(.3,.7,.3,1)'}).finished;}
 function pop(el){if(el&&el.animate)el.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});}
 function bump(el,v){el.textContent=v;pop(el);}
 function countTo(el,to,ms){var from=parseFloat(el.dataset.v)||0,t0=performance.now();el.dataset.v=to;(function f(now){var u=Math.min(1,(now-t0)/ms),v=from+(to-from)*(1-Math.pow(1-u,3));el.textContent=v.toFixed(2);if(u<1)requestAnimationFrame(f);})(t0);}
@@ -206,8 +207,8 @@ function flyBetween(from,to,txt,cls){var d=document.createElement('div');d.class
    var q=Q[qi];
    bar.style.width='0%';sc.textContent='–';
    inp.className='typing';await typeInto(inp,q.q,32);await sleep(250);
-   snd.classList.add('go');await sleep(220);snd.classList.remove('go');inp.className='';var fl=flyBetween(inp.parentNode,chat,q.q,'fq');inp.textContent='';await fl;
-   bubble(chat,'q',q.q);await sleep(300);
+   snd.classList.add('go');await sleep(220);snd.classList.remove('go');inp.className='';var qb=bubble(chat,'q',q.q);inp.textContent='';await flipIn(qb,inp.parentNode);
+   await sleep(300);
    var a=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');
    var hit=false;
    for(var li=0;li<lines.length;li++){
@@ -246,7 +247,7 @@ function flyBetween(from,to,txt,cls){var d=document.createElement('div');d.class
   clk.classList.add('fire');addLog('09:00:00 cron fired · <b>scheduler</b>');
   var i=n%3;n++;rows[i].classList.add('on');await sleep(700);
   addLog('09:00:00 loaded row '+(i+1)+' from sheet');
-  await flyBetween(rows[i].querySelector('span'),chat,msgs[i],'dq');var m=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');await sleep(700);
+  var m=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');flipIn(m,rows[i].querySelector('span'));await sleep(700);
   m.innerHTML='<span class="t"></span><span class="tk">✓</span>';
   await typeInto(m.querySelector('.t'),msgs[i],18);
   var p=bubble(chat,'a','<div class="pic"><b class="sun"></b><b class="hill"></b><b class="hill h2"></b><em>daily banner</em></div><span class="tk">✓</span>');
