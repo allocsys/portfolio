@@ -52,6 +52,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--text);font-size:12px;padding:0 8px}
 /* Daily */
 .daily{display:flex;flex-direction:column;padding:10px;gap:8px}
+.demo.daily{height:440px}
 .top{display:flex;gap:10px;align-items:center}
 .clk{width:72px;height:72px;flex:none;position:relative}
 .clk svg{width:100%;height:100%;overflow:visible}
@@ -239,7 +240,7 @@ function flyBetween(from,to,txt,cls){var d=document.createElement('div');d.class
  function addLog(h){var d=document.createElement('div');d.innerHTML=h;log.appendChild(d);while(log.children.length>3)log.removeChild(log.firstChild);}
  var n=0;
  while(true){
-  chat.innerHTML='';rows.forEach(function(r){r.classList.remove('on','sent')});clk.classList.remove('fire');
+  chat.innerHTML='';rows.forEach(function(r){r.classList.remove('on','sent')});clk.classList.remove('fire');bubble(chat,'a','Yesterday 09:00 · Morning tip <span class="tk rd">✓✓</span>');bubble(chat,'a','Yesterday 09:00 · Reminder <span class="tk rd">✓✓</span>');
   var start=performance.now(),dur=3200;
   await new Promise(function(res){(function tick(){var u=Math.min(1,(performance.now()-start)/dur);setClock(537+u*3);if(u<1)requestAnimationFrame(tick);else res();})();});
   clk.classList.add('fire');addLog('09:00:00 cron fired · <b>scheduler</b>');
