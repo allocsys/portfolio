@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Portfolio · Telegram AI Bots</title>
+<meta name="description" content="Animated showcase of Telegram bot projects: FAQ bot, RAG bot and scheduled daily updates. Demo data only.">
+<style>
+:root{--bg:#0e1116;--card:#161b22;--line:#262d38;--text:#e6edf3;--mute:#8b96a5;--acc:#4da3ff;--ok:#3fb68b;--bubble:#1f2a38}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--line:#dde3ea;--text:#14202e;--mute:#5b6b7c;--acc:#1569d6;--ok:#17855f;--bubble:#e8eff7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{max-width:1100px;margin:0 auto;padding:64px 20px 24px}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
+header p{color:var(--mute);max-width:640px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--acc)}
+.built{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.demo{height:230px;border-radius:12px;background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden}
+/* FAQ chat demo */
+.chat{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.b{max-width:80%;padding:7px 11px;border-radius:12px;opacity:0;animation:pop 14s infinite}
+.q{align-self:flex-end;background:var(--acc);color:#fff}
+.a{align-self:flex-start;background:var(--bubble)}
+.b1{animation-delay:0s}.b2{animation-delay:1.5s}.b3{animation-delay:5s}.b4{animation-delay:6.5s}
+.doc{position:absolute;right:10px;bottom:10px;font-size:11px;border:1px dashed var(--mute);color:var(--mute);border-radius:8px;padding:4px 8px}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}4%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* RAG */
+#rag{width:100%;height:100%;display:block}
+.fallback{display:none;padding:14px;font-size:13px;color:var(--mute)}
+/* clock */
+.sched{display:flex;align-items:center;justify-content:space-around;height:100%;padding:10px}
+.clock{width:96px;height:96px;border-radius:50%;border:3px solid var(--line);position:relative;flex:none}
+.hand{position:absolute;left:50%;bottom:50%;width:3px;background:var(--text);border-radius:3px;transform-origin:bottom center}
+.hm{height:38px;animation:spin 14s linear infinite}
+.hh{height:26px;width:4px;background:var(--acc);animation:spin 168s linear infinite;transform:rotate(250deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tg{width:50%;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.m{background:var(--bubble);border-radius:10px;padding:6px 9px;opacity:0;animation:slide 14s infinite}
+.m.img{height:48px;background:linear-gradient(135deg,var(--acc),var(--ok));color:#fff;display:flex;align-items:center;justify-content:center;animation-delay:.6s}
+@keyframes slide{0%,40%{opacity:0;transform:translateX(30px)}48%,92%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.b,.m{opacity:1!important}}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Telegram AI &amp; automation bots</h1>
+<p>Three freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
+</header>
+<main>
+<article class="card">
+<h2>FAQ Chatbot</h2>
+<div class="demo chat" aria-label="Animated chat demo">
+<div class="b q b1">What are your opening hours?</div>
+<div class="b a b2">We are open 9:00–17:00, Monday to Friday.</div>
+<div class="b q b3">Can you predict lottery numbers?</div>
+<div class="b a b4">I don't know. Please contact support.</div>
+<div class="doc">📄 FAQ document</div>
+</div>
+<p>Answers only from a supplied FAQ document, with an editable fallback reply when nothing matches.</p>
+<div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
+<ul class="built"><li>Strict answer-from-document logic</li><li>Editable fallback message</li><li>Logging and analytics</li></ul>
+</article>
+<article class="card">
+<h2>RAG Knowledge Bot</h2>
+<div class="demo"><canvas id="rag"></canvas><div class="fallback" id="fb">Documents → Retriever → Answer</div></div>
+<p>Retrieves passages from PDFs and guides, answers with context, and says "I don't know" when unsure.</p>
+<div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
+<ul class="built"><li>PDF and guide ingestion</li><li>Retrieval-grounded answers</li><li>Graceful low-confidence handling</li></ul>
+</article>
+<article class="card">
+<h2>Daily Update Bot</h2>
+<div class="demo sched" aria-label="Animated schedule demo">
+<div class="clock"><div class="hand hh"></div><div class="hand hm"></div></div>
+<div class="tg"><div class="m">Good morning! Today's update ☀️</div><div class="m img">image</div></div>
+</div>
+<p>Posts scheduled text and image updates, with content managed by admins or a spreadsheet and every dispatch logged.</p>
+<div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>VPS</span></div>
+<ul class="built"><li>Scheduled text and image dispatch</li><li>Admin and Sheet-driven content</li><li>Dispatch logging and VPS deployment</li></ul>
+</article>
+</main>
+<footer>All demos use invented sample content.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+ var c=document.getElementById('rag');
+ if(!window.THREE||matchMedia('(prefers-reduced-motion:reduce)').matches){document.getElementById('fb').style.display='block';c.style.display='none';return;}
+ var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+ var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,2,.1,100);cam.position.z=9;
+ function sz(){var w=c.parentNode.clientWidth,h=c.parentNode.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ sz();addEventListener('resize',sz);
+ function node(x,y,col,size){var m=new THREE.Mesh(new THREE.SphereGeometry(size,16,16),new THREE.MeshBasicMaterial({color:col}));m.position.set(x,y,0);s.add(m);return m;}
+ var docs=[[-5,2],[-5,0.2],[-5,-1.6],[-5,-3]].map(function(p){return node(p[0],p[1],0x8b96a5,.35);});
+ var ret=node(0,-.5,0x4da3ff,.8),ans=node(5,-.5,0x3fb68b,.6);
+ function line(a,b){var g=new THREE.BufferGeometry().setFromPoints([a.position,b.position]);s.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x3a4556})));}
+ docs.forEach(function(d){line(d,ret);});line(ret,ans);
+ var pk=[];for(var i=0;i<4;i++){var p=node(0,0,0xffffff,.14);pk.push(p);}
+ var t=0;
+ (function loop(){t+=.012;
+  pk.forEach(function(p,i){var f=(t*0.7+i*.25)%1,d=docs[i];
+   if(f<.5){var k=f/.5;p.position.set(d.position.x+(ret.position.x-d.position.x)*k,d.position.y+(ret.position.y-d.position.y)*k,0);}
+   else{var k2=(f-.5)/.5;p.position.set(ret.position.x+(ans.position.x-ret.position.x)*k2,ret.position.y+(ans.position.y-ret.position.y)*k2,0);}
+  });
+  ret.scale.setScalar(1+Math.sin(t*6)*.08);
+  r.render(s,cam);requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
