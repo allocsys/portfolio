@@ -361,7 +361,7 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   var t=new THREE.CanvasTexture(cv);return t;
  }
  for(var i=0;i<5;i++){
-  var g=new THREE.PlaneGeometry(1.25,1.6),m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:pageTex(DL[i],i+1),color:DOCDIM.clone(),transparent:true,alphaTest:.05,side:THREE.DoubleSide}));
+  var g=new THREE.PlaneGeometry(1.1,1.4),m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:pageTex(DL[i],i+1),color:DOCDIM.clone(),transparent:true,alphaTest:.05,side:THREE.DoubleSide}));
   m.position.set(-5.3,3.2-i*1.6,0);m.rotation.y=.35;s.add(m);docs.push(m);
  }
  /* vector cloud */
