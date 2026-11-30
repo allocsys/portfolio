@@ -59,7 +59,6 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 .ring{fill:none;stroke:var(--acc);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .clk.fire .ring{animation:fire .9s ease-out}
 @keyframes fire{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
-.dt{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font:600 11px ui-monospace,monospace;color:var(--text)}
 .sheet{flex:1;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
 .sh{padding:3px 8px;background:var(--card);color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
 .sr{padding:4px 8px;border-top:1px solid var(--line);color:var(--mute);transition:background .25s,color .25s;display:flex;justify-content:space-between;gap:6px}
@@ -104,8 +103,6 @@ h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text)
 .pic .h2{left:auto;right:-14%;width:66%;background:#14523f}
 .pic em{position:absolute;left:8px;top:5px;font-size:10px;font-style:normal;color:#fff;opacity:.9}
 /* extra motion */
-.fly{position:fixed;top:0;left:0;z-index:60;pointer-events:none;font-size:12px;padding:5px 10px;border-radius:10px;background:var(--acc);color:#fff;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.fly.dq{background:var(--ok)}
 .stamp{position:absolute;right:10px;bottom:4px;padding:2px 8px;border:2px solid var(--amber);border-radius:6px;color:var(--amber);font:700 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;opacity:0;pointer-events:none;z-index:2}
 .tgh{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--mute)}
 .tgh i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--ok));flex:none}
@@ -189,7 +186,6 @@ function pop(el){if(el&&el.animate)el.animate([{transform:'scale(1)'},{transform
 function bump(el,v){el.textContent=v;pop(el);}
 function countTo(el,to,ms){var from=parseFloat(el.dataset.v)||0,t0=performance.now();el.dataset.v=to;(function f(now){var u=Math.min(1,(now-t0)/ms),v=from+(to-from)*(1-Math.pow(1-u,3));el.textContent=v.toFixed(2);if(u<1)requestAnimationFrame(f);})(t0);}
 function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotate(-12deg) scale(1.6)'},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.3},{opacity:1,transform:'rotate(-12deg) scale(1)',offset:.8},{opacity:0,transform:'rotate(-12deg) scale(1)'}],{duration:1400,easing:'ease-out'});}
-function flyBetween(from,to,txt,cls){var d=document.createElement('div');d.className='fly '+(cls||'');d.textContent=txt;document.body.appendChild(d);if(!d.animate){d.remove();return Promise.resolve();}var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight;var x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2;d.style.left=x0+'px';d.style.top=y0+'px';var an=d.animate([{transform:'translate(0,0) scale(.9)',opacity:0},{opacity:1,offset:.15},{transform:'translate('+(x1-x0)+'px,'+(y1-y0)+'px) scale(1)',opacity:1}],{duration:650,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});return an.finished.then(function(){d.remove();});}
 
 /* ---------- FAQ bot ---------- */
 (async function(){
@@ -325,7 +321,7 @@ function flyBetween(from,to,txt,cls){var d=document.createElement('div');d.class
   /* query */
   qm.position.copy(QS).lerp(qPos,ease((t-1.2)/1.3));if(!known&&t>2.5&&t<3.6)qm.position.x+=Math.sin(e*40)*.08*(1-(t-2.5)/1.1);
   qm.scale.setScalar(ease(t/.6)*fade);
-  qm.material.color.set(known?CY:AM).lerp(WH,t<2.5?0:0);
+  qm.material.color.set(known?CY:AM);
   halo.position.copy(qm.position);halo.scale.setScalar(qm.scale.x*(1+.25*Math.sin(e*6)));halo.material.color.set(known?CY:AM);
   /* ring */
   if(t>2.5&&t<3.7){var u=(t-2.5)/1.2;ring.position.copy(qPos);ring.scale.setScalar(.2+u*2.2);ring.material.opacity=(1-u)*.8;ring.material.color.set(known?CY:AM);ring.lookAt(cam.position);}else ring.material.opacity=0;
