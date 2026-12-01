@@ -2,7 +2,7 @@
 
 Single-page showcase of three freelance Telegram bot projects.
 
-- Static `index.html`, CSS animations plus a small Three.js scene (loaded from cdnjs)
+- Static `index.html`, plain CSS/JS animations, no external dependencies
 - Mock text only: no client source code, names or data
 
 ## Deploy
