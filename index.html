@@ -117,6 +117,7 @@ h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text)
 .js .card:nth-child(2){transform:translateX(40px)}
 .js .card:nth-child(3){transform:translateY(40px) scale(.96)}
 .js .card.show{opacity:1;transform:none}
+@media (max-width:700px){.js .card:nth-child(1),.js .card:nth-child(2){transform:translateY(26px)}.js .card.show{transform:none}}
 .js .card:nth-child(2){transition-delay:.12s,.12s,0s,0s}.js .card:nth-child(3){transition-delay:.24s,.24s,0s,0s}
 .card.show:hover{border-color:var(--acc);box-shadow:0 10px 34px rgba(77,163,255,.14)}
 /* FAQ input + meter */
