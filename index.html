@@ -291,7 +291,8 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <footer>All demos use invented sample content.</footer>
 
 <script>
-var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var sleep=function(ms){return new Promise(function(r){setTimeout(function(){(function w(){document.hidden?setTimeout(w,300):r()})()},ms)})};
+function watchVis(el){var o={v:true};if(el&&'IntersectionObserver' in window)new IntersectionObserver(function(en){o.v=en[en.length-1].isIntersecting},{threshold:0}).observe(el);o.gate=async function(){while(!o.v||document.hidden)await sleep(250)};return o}
 var cards=[].slice.call(document.querySelectorAll('.card'));
 if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('show');ro.unobserve(x.target);}})},{threshold:.12});cards.forEach(function(c){ro.observe(c)});}
 else cards.forEach(function(c){c.classList.add('show')});
@@ -333,7 +334,8 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   wirePath.setAttribute('d','M'+x1+' '+y1+' C'+cx+' '+y1+' '+cx+' '+y2+' '+x2+' '+y2);
   wirePath.classList.add('on');
  }
- while(true){
+ var VG=watchVis(document.getElementById('fwire').parentNode);
+ while(true){await VG.gate();
   chat.innerHTML='';wirePath.classList.remove('on');
   for(var qi=0;qi<Q.length;qi++){
    var q=Q[qi];
@@ -448,7 +450,8 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   }
  }
  var n=0;
- while(true){
+ var VG=watchVis(document.getElementById('dchat').closest('.demo')||document.getElementById('dchat').parentNode);
+ while(true){await VG.gate();
   chat.innerHTML='';rows.forEach(function(r){r.classList.remove('on','sent');sheetEl.appendChild(r);});clk.classList.remove('fire');
   bubble(chat,'a','Yesterday 09:00 · Morning tip <span class="tk rd">✓✓</span>');bubble(chat,'a','Yesterday 09:00 · Reminder <span class="tk rd">✓✓</span>');
   var start=performance.now(),dur=3200;
