@@ -168,7 +168,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <div class="docpane" id="fdoc">
 <div class="dh"><span>📄 <b>FAQ document</b></span><span>logged <b id="fcnt">0</b> · answered <b id="fans">0</b></span></div>
 <div class="meter"><span>match</span><div class="bar"><i id="fbar"></i><u></u></div><b id="fsc">–</b></div>
-<div class="ln" data-k="hours">Opening hours: 9:00–17:00, Mon–Fri</div>
+<div class="ln" data-k="hours">Opening hours: Mon–Fri 9–6, Sat 10–2</div>
 <div class="ln" data-k="ship">Shipping takes 2–4 business days</div>
 <div class="ln" data-k="ret">Returns accepted within 30 days</div>
 <div class="stamp" id="fstamp">no match</div>
@@ -180,7 +180,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 </div>
 <p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
-<ul class="built"><li>Strict answer-from-document logic</li><li>Editable fallback message</li><li>Logging and analytics</li></ul>
+<ul class="built"><li>Strict answer-from-document logic with editable fallback</li><li>Search by meaning and a cache for rephrased questions</li><li>Follow-up questions, group and inline modes</li><li>FAQ upload from Telegram (Word, text, Markdown)</li><li>Question logs and stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
 <article class="card">
@@ -194,7 +194,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 </div>
 <p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
-<ul class="built"><li>PDF and guide ingestion</li><li>Retrieval-grounded answers</li><li>Graceful low-confidence handling</li></ul>
+<ul class="built"><li>PDF, Word and text upload from Telegram, with OCR for scans</li><li>Retrieval-grounded answers with source citations</li><li>Says so when the answer isn't in the documents</li><li>Follow-up questions, group, inline and guest chat modes</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
 <article class="card">
@@ -214,9 +214,9 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <div class="dchat" id="dchat"></div>
 <div class="log" id="dlog"></div>
 </div>
-<p>Posts scheduled text and image updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
-<div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>VPS</span></div>
-<ul class="built"><li>Scheduled text and image dispatch</li><li>Admin and Sheet-driven content</li><li>Dispatch logging and VPS deployment</li></ul>
+<p>Posts scheduled text, image and album updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
+<div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>Postgres</span></div>
+<ul class="built"><li>Guided add-update form with photo albums</li><li>Several chats and subscribers, no double sends</li><li>Admin screens: status, scheduled, subscribers, settings</li><li>Dispatch log, retries and catch-up of missed runs</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
 </main>
@@ -252,12 +252,12 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  var inp=document.getElementById('finp'),snd=document.getElementById('fsend'),bar=document.getElementById('fbar'),sc=document.getElementById('fsc'),chat=document.getElementById('fchat'),lines=[].slice.call(document.querySelectorAll('#fdoc .ln')),cnt=document.getElementById('fcnt'),ans=document.getElementById('fans'),tok=document.getElementById('tok'),tno=document.getElementById('tno');
  var wire=document.getElementById('fwire'),wirePath=wire.querySelector('path'),demo=wire.parentNode;
  var Q=[
-  {q:"When are you open?",typo:"When are you oepn?",k:"hours",a:"We are open 9:00–17:00, Monday to Friday."},
+  {q:"When are you open?",typo:"When are you oepn?",k:"hours",a:"We are open Monday to Friday 9am–6pm, and Saturday 10am–2pm."},
   {q:"How long does shipping take?",k:"ship",a:"Shipping takes 2–4 business days."},
-  {q:"Can you predict lottery numbers?",k:null,a:"I don't know. I'll pass this to our support team."},
+  {q:"Can you predict lottery numbers?",k:null,a:"Sorry, I don't have an answer for that yet. I'll pass it to the team."},
   {q:"Can I return an item?",k:"ret",a:"Yes, returns are accepted within 30 days."}
  ];
- var n=0,ok=0,esc=0;
+ var n=0,ok=0;
  function drawWire(from,to){
   var d=demo.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
   var x1=a.right-d.left,y1=a.top+a.height/2-d.top,x2=b.right-d.left,y2=b.top+b.height/2-d.top;
@@ -288,9 +288,9 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
    a.innerHTML='<span class="t"></span><em class="chip"></em>';
    if(!hit)a.classList.add('unk');
    await typeInto(a.querySelector('.t'),q.a,20);
-   a.querySelector('.chip').textContent=hit?'from document · match':'editable fallback · logged for review';
+   a.querySelector('.chip').textContent=hit?'from document · match':'editable fallback · logged as unanswered';
    if(hit){drawWire(hl,a);}
-   else{bubble(chat,'esc','🎫 Handed to support · ticket #T-'+(4100+esc));esc++;}
+   else{bubble(chat,'esc','📝 Saved to the unanswered list for the admin');}
    n++;if(hit)ok++;bump(cnt,n);bump(ans,ok);
    tok.style.width=(ok/n*100)+'%';tno.style.width=((n-ok)/n*100)+'%';
    await sleep(1500);
@@ -312,7 +312,7 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  for(var p=0;p<5;p++){var d=document.createElement('div');d.className='pg';d.innerHTML=T[p];d.style.setProperty('--c',C[p]);d.style.setProperty('--r',R[p]+'deg');shelf.appendChild(d);pages.push(d);}
  var Q=[
   {q:"How do I reset my password?",pg:1,lines:[3,4],a:"Open Settings → Security → Reset password."},
-  {q:"What are your support hours?",pg:3,lines:[2,3],a:"Support is open 9:00–17:00, Mon–Fri."},
+  {q:"What are your support hours?",pg:3,lines:[2,3],a:"Support is open Mon–Fri 9–6, Sat 10–2."},
   {q:"Who won the 1998 World Cup?",pg:-1,lines:[],a:"I don't know. That isn't in my documents."}
  ];
  function magPos(pg){return 'translate('+(pg.offsetLeft+pg.offsetWidth/2-17)+'px,'+(pg.offsetTop+pg.offsetHeight/2-17)+'px)';}
