@@ -47,7 +47,7 @@ url = f"http://127.0.0.1:{srv.server_port}/index.html"
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
-    for w, h in ((1280, 800), (800, 900), (360, 740)):
+    for w, h in ((1280, 800), (800, 900), (360, 740), (320, 640)):
         pg = b.new_page(viewport={"width": w, "height": h})
         logs = []
         pg.on("pageerror", lambda e: logs.append(f"pageerror: {e}"))
