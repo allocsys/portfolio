@@ -152,17 +152,37 @@ h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text)
 .tgh{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--mute)}
 .tgh i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--ok));flex:none}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:13px}
+/* nav + links */
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+nav.top{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (background:color-mix(in srgb,red,blue)){nav.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+nav.top .in{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav.top .in::-webkit-scrollbar{display:none}
+nav.top a{flex:none;white-space:nowrap;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid transparent}
+nav.top a:hover{color:var(--text)}
+nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
+nav.top .sp{flex:1 0 8px}
+nav.top a.go{color:var(--acc);border-color:var(--acc)}
+@media (max-width:480px){nav.top .in{padding:8px 12px}nav.top a{padding:6px 10px;font-size:13px}}
+.try{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:var(--acc);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.try:hover{filter:brightness(1.1)}
+.card.on{border-color:var(--acc)}
 </style>
 </head>
 <body>
 <div id="prog"></div>
+<nav class="top" aria-label="Sections"><div class="in">
+<a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a>
+<span class="sp"></span>
+<a class="go" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">FAQ bot ↗</a><a class="go" href="https://t.me/Docsragbot" target="_blank" rel="noopener">RAG bot ↗</a>
+</div></nav>
 <header>
 <h1>Telegram AI &amp; automation bots</h1>
 <p>Three freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
 </header>
 <main>
 
-<article class="card">
+<article class="card" id="faq">
 <h2>FAQ Chatbot</h2>
 <div class="demo faq" aria-label="Animated FAQ bot demo">
 <div class="docpane" id="fdoc">
@@ -183,7 +203,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <ul class="built"><li>Strict answer-from-document logic with editable fallback</li><li>Search by meaning and a cache for rephrased questions</li><li>Follow-up questions, group and inline modes</li><li>FAQ upload from Telegram (Word, text, Markdown)</li><li>Question logs and stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
-<article class="card">
+<article class="card" id="rag">
 <h2>RAG Knowledge Bot</h2>
 <div class="demo rag" aria-label="Animated document search demo">
 <div class="rq" id="rq"></div>
@@ -197,7 +217,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font
 <ul class="built"><li>PDF, Word and text upload from Telegram, with OCR for scans</li><li>Retrieval-grounded answers with source citations</li><li>Says so when the answer isn't in the documents</li><li>Follow-up questions, group, inline and guest chat modes</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
-<article class="card">
+<article class="card" id="daily">
 <h2>Daily Update Bot</h2>
 <div class="demo daily" aria-label="Animated scheduled update demo">
 <div class="top">
