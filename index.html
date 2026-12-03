@@ -199,6 +199,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <svg id="fwire"><path d=""></path></svg>
 </div>
 <p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
+<a class="try" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
 <ul class="built"><li>Strict answer-from-document logic with editable fallback</li><li>Search by meaning and a cache for rephrased questions</li><li>Follow-up questions, group and inline modes</li><li>FAQ upload from Telegram (Word, text, Markdown)</li><li>Question logs and stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
@@ -213,6 +214,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="ra" id="ra"></div>
 </div>
 <p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
+<a class="try" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
 <ul class="built"><li>PDF, Word and text upload from Telegram, with OCR for scans</li><li>Retrieval-grounded answers with source citations</li><li>Says so when the answer isn't in the documents</li><li>Follow-up questions, group, inline and guest chat modes</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
@@ -419,6 +421,31 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   addLog('09:00:02 dispatched text+image · <b>ok</b> · logged #'+(1000+n));
   await sleep(3000);
  }
+})();
+</script>
+<script>
+(function(){
+ var links=[].slice.call(document.querySelectorAll('nav.top a[data-t]'));
+ var cards=links.map(function(a){return document.getElementById(a.getAttribute('data-t'))});
+ var hold=0,cur=null,tick=false;
+ function set(id){
+  if(id===cur)return;cur=id;
+  links.forEach(function(a){var on=a.getAttribute('data-t')===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');var box=a.parentNode;if(box.scrollWidth>box.clientWidth){box.scrollLeft=a.offsetLeft-12}}else a.removeAttribute('aria-current')});
+  cards.forEach(function(c){c.classList.toggle('on',c.id===id)});
+ }
+ function update(){
+  tick=false;if(Date.now()<hold)return;
+  var vh=innerHeight,vis=[];
+  cards.forEach(function(c){var r=c.getBoundingClientRect();var h=Math.min(r.bottom,vh)-Math.max(r.top,60);if(h>0&&h/Math.min(r.height,vh-60)>.5)vis.push({id:c.id,top:Math.round(r.top),mid:Math.abs((r.top+r.bottom)/2-vh/2)})});
+  if(!vis.length){set(null);return}
+  var sameRow=vis.length>1&&vis.every(function(v){return Math.abs(v.top-vis[0].top)<8});
+  if(sameRow){return}
+  vis.sort(function(a,b){return a.mid-b.mid});set(vis[0].id);
+ }
+ function req(){if(!tick){tick=true;requestAnimationFrame(update)}}
+ links.forEach(function(a){a.addEventListener('click',function(){hold=Date.now()+900;set(a.getAttribute('data-t'))})});
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+ update();
 })();
 </script>
 </body>
