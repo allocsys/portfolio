@@ -33,7 +33,7 @@ Single-page showcase of three freelance Telegram bot projects.
 
 - **CI** (`.github/workflows/ci.yml`): runs on every PR, push to `main` and manual dispatch. `tests/smoke.py` checks:
   - static: meta tags, size budget, duplicate ids, broken anchors, no external resources, only `t.me` links
-  - headless Chromium at 1280, 800 and 360 px: page loads, three cards present, no console or page errors
+  - headless Chromium at 1280, 800, 360 and 320 px: page loads, three cards present, no console or page errors
   - horizontal overflow fails the run (`--strict-overflow`; without the flag it only warns)
 - **CD**: GitHub Pages deploys from `main` / root (Settings → Pages → Deploy from branch). Merge a green PR to publish.
 
