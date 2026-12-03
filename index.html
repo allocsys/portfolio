@@ -167,6 +167,49 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 .try{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:var(--acc);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
 .try:hover{filter:brightness(1.1)}
 .card.on{border-color:var(--acc)}
+/* feature reels */
+.reel{height:292px;display:flex;flex-direction:column;font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);background:var(--card)}
+.tabs button{font-family:inherit;font-weight:600;font-size:11px;line-height:1.4;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:3px 9px;cursor:pointer;position:relative;overflow:hidden}
+.tabs button.on{color:var(--text);border-color:var(--acc);background:rgba(77,163,255,.14)}
+.stage{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:10px}
+.stage>*{flex:none;animation:ln .3s}
+.stage .bb{font-size:12px;padding:5px 10px}
+.who{display:block;font-size:10px;font-weight:700;color:var(--acc)}
+.note{align-self:center;color:var(--mute);font-size:11px;text-align:center}
+.note.ok{color:var(--ok)}.note.warn{color:var(--amber)}
+.file{align-self:flex-end;display:flex;gap:8px;align-items:center;background:var(--bubble);border-radius:10px;padding:6px 10px}
+.file small{display:block;color:var(--mute);font-size:10px}
+.prog{height:4px;border-radius:9px;background:var(--line);overflow:hidden;width:100%}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .5s linear}
+.rows{display:flex;flex-direction:column;gap:4px}
+.row{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--card);transition:border-color .3s,opacity .3s}
+.row b{font-weight:600;color:var(--mute);text-align:right}
+.row.ok{border-color:var(--ok)}.row.ok b{color:var(--ok)}
+.row.warn{border-color:var(--amber)}.row.warn b{color:var(--amber)}
+.row.go{border-color:var(--acc)}.row.go b{color:var(--acc)}
+.scans{display:flex;gap:10px;justify-content:center}
+.sc{position:relative;width:56px;height:74px;background:var(--pg);border-radius:4px;padding:8px 6px;overflow:hidden;transform:rotate(-2deg);filter:grayscale(1)}
+.sc i{display:block;height:4px;margin-bottom:6px;border-radius:2px;background:rgba(20,32,46,.28);filter:blur(1.2px);transition:filter .4s,background .4s}
+.sc i:nth-child(even){width:72%}
+.sc.read{filter:none}.sc.read i{filter:none;background:rgba(23,133,95,.65)}
+.sc.beam::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ok);box-shadow:0 0 10px 3px rgba(63,182,139,.7);animation:beam .8s ease-in-out}
+@keyframes beam{to{top:100%}}
+.cite{display:block;margin-top:4px;font-size:11px;color:var(--ok);border-radius:4px;transition:background .3s}
+.cite.glow{background:rgba(63,182,139,.25)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.menu span{text-align:center;border:1px solid var(--line);border-radius:8px;padding:5px;background:var(--card);transition:background .25s,border-color .25s,transform .25s}
+.menu span.press{background:rgba(77,163,255,.25);border-color:var(--acc);transform:scale(.95)}
+.field{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);min-height:30px}
+.code{align-self:center;font:700 16px ui-monospace,monospace;letter-spacing:.08em;border:1px dashed var(--acc);border-radius:8px;padding:6px 14px}
+.bb.gone{opacity:.25;text-decoration:line-through}
+.grid{display:grid;grid-template-columns:repeat(3,64px);gap:3px;align-self:flex-start;background:var(--bubble);padding:4px;border-radius:10px}
+.grid.pick{align-self:center;background:transparent}
+.ph{height:46px;border-radius:5px;background:linear-gradient(160deg,#27406b,#d99a3a);animation:phin .35s ease-out both}
+.ph:nth-child(2){background:linear-gradient(135deg,#6a3fb5,#e0508a)}
+.ph:nth-child(3){background:linear-gradient(135deg,#0f6b5c,#4da3ff)}
+.grid .cap{grid-column:1/-1;padding:2px 4px}
+@keyframes phin{from{opacity:0;transform:scale(.5)}}
 </style>
 </head>
 <body>
@@ -198,6 +241,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="inp"><span id="finp"></span><i class="send" id="fsend">➤</i></div>
 <svg id="fwire"><path d=""></path></svg>
 </div>
+<div class="demo reel" data-reel="faq" aria-label="More FAQ bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
 <p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
 <a class="try" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
@@ -213,6 +257,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 </div>
 <div class="ra" id="ra"></div>
 </div>
+<div class="demo reel" data-reel="rag" aria-label="More document bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
 <p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
 <a class="try" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
@@ -236,6 +281,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="dchat" id="dchat"></div>
 <div class="log" id="dlog"></div>
 </div>
+<div class="demo reel" data-reel="daily" aria-label="More update bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
 <p>Posts scheduled text, image and album updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
 <div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>Postgres</span></div>
 <ul class="built"><li>Guided add-update form with photo albums</li><li>Several chats and subscribers, no double sends</li><li>Admin screens: status, scheduled, subscribers, settings</li><li>Dispatch log, retries and catch-up of missed runs</li><li>Passphrase and single-use invite codes with roles</li></ul>
@@ -447,6 +493,116 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  ['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){pinned=false},{passive:true})});
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);setTimeout(req,500);setTimeout(req,1500);
  update();
+})();
+</script>
+<script>
+/* ---------- feature reels ---------- */
+(function(){
+ var STOP={};
+ function make(root,scenes){
+  var tabs=root.querySelector('.tabs'),stage=root.querySelector('.stage'),run=0,cur=0,vis=!('IntersectionObserver' in window);
+  if(!vis)new IntersectionObserver(function(en){vis=en[en.length-1].isIntersecting}).observe(root);
+  var btns=scenes.map(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=function(){play(i)};tabs.appendChild(b);return b;});
+  function ctx(id){
+   var c={};
+   c.wait=async function(ms){await sleep(ms);while(id===run&&(!vis||document.hidden))await sleep(200);if(id!==run)throw STOP;};
+   c.add=function(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html||'';stage.appendChild(d);trim();return d;};
+   c.say=function(cls,html){var d=bubble(stage,cls,html);while(stage.children.length>6)stage.removeChild(stage.firstChild);trim();return d;};
+   c.note=function(t,k){return c.add('note '+(k||''),t)};
+   c.type=async function(el,t){el.textContent='';for(var i=0;i<t.length;i++){el.textContent+=t[i];await c.wait(28);}};
+   c.clear=function(){stage.innerHTML=''};
+   function trim(){requestAnimationFrame(function(){while(stage.children.length>1&&stage.scrollHeight>stage.clientHeight+2)stage.removeChild(stage.firstChild);});}
+   return c;
+  }
+  async function play(i){
+   var id=++run;cur=i;stage.innerHTML='';
+   btns.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+   var c=ctx(id);
+   try{await c.wait(250);await scenes[i][1](c);await c.wait(2600);}catch(e){if(e!==STOP)console.error(e);if(id!==run)return;}
+   play((cur+1)%scenes.length);
+  }
+  play(0);
+ }
+ function rows(c,list){var w=c.add('rows');return list.map(function(r){var d=document.createElement('div');d.className='row';d.innerHTML='<span>'+r[0]+'</span><b>'+(r[1]||'')+'</b>';w.appendChild(d);return d;});}
+ function mark(r,k,t){r.className='row '+k;r.lastChild.textContent=t;pop(r.lastChild);}
+ function file(c,name,meta){return c.add('file','<span>📄</span><span><b>'+name+'</b><small>'+meta+'</small></span>');}
+ async function progress(c,ms){var p=c.add('prog','<i></i>').firstChild;p.style.transitionDuration=ms+'ms';await c.wait(60);p.style.width='100%';await c.wait(ms);}
+ async function press(c,el){el.classList.add('press');await c.wait(500);el.classList.remove('press');}
+
+ async function invite(c){
+  c.note('Owner: 🔑 Access → 🎟 Invite codes');
+  var m=c.add('menu','<span>➕ User code</span><span>➕ Admin code</span>');await c.wait(700);await press(c,m.firstChild);
+  var code=c.add('code','');await c.type(code,'K7QF-M2XD-9RTA');c.note('Shown once · one person · expires in 24 h');await c.wait(1100);
+  c.clear();c.note('New user, private chat');
+  var q=c.say('bb q','K7QF-M2XD-9RTA');await c.wait(900);q.classList.add('gone');c.note('Code message deleted from the chat');await c.wait(600);
+  c.say('bb a','✅ Access granted. Ask me a question.');await c.wait(1200);
+  c.note('Someone else tries the same code');var r=c.say('bb q','K7QF-M2XD-9RTA');await c.wait(800);r.classList.add('gone');
+  c.note('⛔ Already used: no access','warn');
+ }
+ function group(question,answer){return async function(c){
+  c.note('👥 Group chat · answers messages with “?”');
+  c.say('bb a','<span class="who">Sam</span>Lunch at one, everyone');await c.wait(800);c.note('no question mark · ignored');await c.wait(700);
+  c.say('bb a','<span class="who">Alex</span>'+question);await c.wait(700);
+  var a=c.say('bb q','<span class="dots"><i></i><i></i><i></i></span>');await c.wait(900);a.innerHTML=answer;c.note('↩ replied to Alex','ok');
+ }}
+ function inline(bot,query,title,answer){return async function(c){
+  c.note('Inline mode · from any chat');
+  var f=c.add('field','<span></span><span>⌨️</span>');await c.type(f.firstChild,'@'+bot+' '+query);await c.wait(400);
+  var r=rows(c,[[title,'tap to send']])[0];await c.wait(900);mark(r,'go','sending');await c.wait(600);
+  c.clear();c.note('Sent into your chat');c.say('bb q',answer+'<em class="chip" style="color:#fff">via @'+bot+'</em>');
+ }}
+
+ var R={
+ faq:[
+  ['FAQ upload',async function(c){
+   c.note('Admin sends a new FAQ in Telegram');file(c,'faq.docx','Word · text · Markdown');await c.wait(600);await progress(c,1300);
+   var r=rows(c,[['Opening hours'],['Shipping'],['Returns']]);for(var i=0;i<r.length;i++){await c.wait(350);mark(r[i],'ok','loaded ✓');}
+   await c.wait(500);c.say('bb a','✅ FAQ updated. New answers are live.');}],
+  ['Group',group('Do you ship abroad?','Shipping takes 2–4 business days.')],
+  ['Inline',inline('Telegfaqbot','returns','Returns accepted within 30 days','Returns accepted within 30 days')],
+  ['Invite code',invite]],
+ rag:[
+  ['Upload + OCR',async function(c){
+   file(c,'scanned-guide.pdf','3 pages · no text layer');await c.wait(600);
+   var w=c.add('scans',Array(4).join('<div class="sc"><i></i><i></i><i></i><i></i><i></i></div>'));var st=c.note('Scan detected · starting OCR');await c.wait(700);
+   for(var i=0;i<3;i++){var p=w.children[i];st.textContent='Reading page '+(i+1)+' of 3…';p.classList.add('beam');await c.wait(850);p.classList.remove('beam');p.classList.add('read');pop(p);}
+   st.textContent='Text saved';st.className='note ok';await progress(c,900);c.say('bb a','✅ Indexed. Ready for questions.');}],
+  ['Citations',async function(c){
+   c.say('bb q','How long is the warranty?');await c.wait(600);
+   var r=rows(c,[['guide.pdf, p. 1'],['guide.pdf, p. 3'],['notes.docx']]);
+   for(var i=0;i<3;i++){mark(r[i],'go','checking');await c.wait(450);if(i===1)mark(r[i],'ok','match');else{r[i].className='row';r[i].lastChild.textContent='–';}}
+   var a=c.say('bb a','<span class="t"></span><span class="cite"></span>');await c.type(a.querySelector('.t'),'The warranty lasts 12 months.');
+   var s=a.querySelector('.cite');await c.type(s,'— Source: guide.pdf, p. 3');s.classList.add('glow');pop(r[1].lastChild);}],
+  ['Group',group('Where is the setup guide?','See chapter 2.<span class="cite" style="color:#fff">— Source: guide.pdf, p. 4</span>')],
+  ['Inline',inline('Docsragbot','warranty','Warranty: 12 months','The warranty lasts 12 months.<br>— Source: guide.pdf, p. 3')],
+  ['Invite code',invite]],
+ daily:[
+  ['Albums',async function(c){
+   c.note('➕ Add update · send up to 10 photos');
+   var g=c.add('grid pick');for(var i=0;i<3;i++){await c.wait(500);var d=document.createElement('div');d.className='ph';g.appendChild(d);}
+   var m=c.add('menu','<span>✅ Done</span><span>✖ Cancel</span>');await c.wait(700);await press(c,m.firstChild);
+   c.clear();c.note('Posted as one album');var al=c.add('grid');
+   for(var j=0;j<3;j++){var e=document.createElement('div');e.className='ph';e.style.animationDelay=j*.15+'s';al.appendChild(e);}
+   var cap=document.createElement('div');cap.className='cap';al.appendChild(cap);await c.type(cap,'New arrivals this week ✨');c.note('Caption on the first photo ✓✓','ok');}],
+  ['Multi-chat',async function(c){
+   c.note('09:00 · one update, every chat');
+   var r=rows(c,[['📣 Team channel','queued'],['👥 Staff group','queued'],['🛍 Customers','queued']]);
+   await c.wait(500);mark(r[0],'ok','sent ✓');await c.wait(500);mark(r[1],'warn','failed');await c.wait(500);mark(r[2],'ok','sent ✓');await c.wait(900);
+   c.note('Catch-up run, 15 min later');await c.wait(600);mark(r[0],'ok','skipped · already sent');mark(r[2],'ok','skipped · already sent');mark(r[1],'go','sending…');await c.wait(900);mark(r[1],'ok','sent ✓');
+   await c.wait(300);c.note('No double sends','ok');}],
+  ['Retries',async function(c){
+   c.note('Temporary errors are retried with backoff');
+   var r=rows(c,[['Attempt 1'],['Attempt 2'],['Attempt 3']]);
+   mark(r[0],'go','sending…');await c.wait(700);mark(r[0],'warn','429 rate limit');var n=c.note('waiting 2 s');await progress(c,1000);
+   mark(r[1],'go','sending…');await c.wait(700);mark(r[1],'warn','network error');n=c.note('waiting 4 s');await progress(c,1600);
+   mark(r[2],'go','sending…');await c.wait(700);mark(r[2],'ok','sent ✓');c.note('Logged in dispatch log','ok');}],
+  ['Admin screens',async function(c){
+   var S=[['📊 Status',[['Bot','running'],['Next post','09:00'],['Last dispatch','ok']]],['🗓 Scheduled',[['Today','Morning tip'],['Tomorrow','Weekly offer'],['Friday','Reminder']]],['👥 Subscribers',[['Subscribers','24'],['Chats','3']]],['⚙️ Settings',[['Post time','09:00 → 10:30'],['Redeploy','not needed']]]];
+   for(var i=0;i<S.length;i++){c.clear();var m=c.add('menu',S.map(function(x){return '<span>'+x[0]+'</span>'}).join(''));await c.wait(350);await press(c,m.children[i]);m.children[i].classList.add('press');
+    var r=rows(c,S[i][1]);for(var k=0;k<r.length;k++){await c.wait(220);r[k].className='row go';}await c.wait(1100);}}],
+  ['Invite code',invite]]
+ };
+ Object.keys(R).forEach(function(k){var el=document.querySelector('[data-reel="'+k+'"]');if(el)make(el,R[k])});
 })();
 </script>
 </body>
