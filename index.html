@@ -445,7 +445,7 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  function req(){if(!tick){tick=true;requestAnimationFrame(update)}}
  links.forEach(function(a){a.addEventListener('click',function(){hold=Date.now()+900;pinned=true;set(a.getAttribute('data-t'))})});
  ['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){pinned=false},{passive:true})});
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);setTimeout(req,500);setTimeout(req,1500);
  update();
 })();
 </script>
