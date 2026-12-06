@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className="js"</script>
 <title>Freelance Portfolio · Telegram AI Bots</title>
-<meta name="description" content="Animated showcase of Telegram bot projects: FAQ bot, RAG bot and scheduled daily updates. Demo data only.">
+<meta name="description" content="Animated showcase of Telegram bot projects: FAQ bot, RAG bot, support assistant and scheduled daily updates. Demo data only.">
 <style>
 :root{--bg:#0e1116;--card:#161b22;--line:#262d38;--text:#e6edf3;--mute:#8b96a5;--acc:#4da3ff;--ok:#3fb68b;--amber:#e0a030;--bubble:#1f2a38;--pg:#e8edf4}
 @media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--line:#dde3ea;--text:#14202e;--mute:#5b6b7c;--acc:#1569d6;--ok:#17855f;--amber:#b87400;--bubble:#e8eff7;--pg:#ffffff}}
@@ -211,18 +211,34 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 .ph:nth-child(3){background:linear-gradient(135deg,#0f6b5c,#4da3ff)}
 .grid .cap{grid-column:1/-1;padding:2px 4px}
 @keyframes phin{from{opacity:0;transform:scale(.5)}}
+/* Support assistant */
+.demo.sup{height:440px;display:flex;flex-direction:column}
+.lanes{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);background:var(--card)}
+.lanes span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mute);transition:color .25s,border-color .25s,background .25s,box-shadow .25s}
+.lanes span.on{color:var(--text);border-color:var(--acc);background:rgba(77,163,255,.16);box-shadow:0 0 12px rgba(77,163,255,.35)}
+.schat{flex:1;overflow:hidden;padding:10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.trk{position:relative;margin-top:6px;padding-top:14px}
+.trk .rail{height:4px;border-radius:9px;background:var(--line);overflow:hidden}
+.trk .rail u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width 1.1s ease}
+.trk s{position:absolute;left:0;top:0;text-decoration:none;font-size:13px;line-height:1;transition:left 1.1s ease}
+.trk .st{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--mute)}
+.trk .st span{transition:color .3s}
+.trk .st span.on{color:var(--ok);font-weight:600}
+.kb span{display:block;margin-top:6px;text-align:center;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:5px;font-size:12px;transition:background .25s,transform .25s}
+.kb span.press{background:rgba(77,163,255,.25);transform:scale(.95)}
+.bb.esc b{font-weight:700}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <nav class="top" aria-label="Sections"><div class="in">
-<a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a>
+<a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a>
 <span class="sp"></span>
 <a class="go" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">FAQ bot ↗</a><a class="go" href="https://t.me/Docsragbot" target="_blank" rel="noopener">RAG bot ↗</a><a class="go" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Daily bot ↗</a>
 </div></nav>
 <header>
 <h1>Telegram AI &amp; automation bots</h1>
-<p>Three freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
+<p>Four freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
 </header>
 <main>
 
@@ -287,6 +303,19 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <a class="try" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>Postgres</span></div>
 <ul class="built"><li>Guided add-update form with photo albums</li><li>Several chats and subscribers, no double sends</li><li>Admin screens: status, scheduled, subscribers, settings</li><li>Dispatch log, retries and catch-up of missed runs</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</article>
+
+<article class="card" id="support">
+<h2>Support Assistant</h2>
+<div class="demo sup" aria-label="Animated support bot demo">
+<div class="lanes"><span data-l="ans">💬 Answer</span><span data-l="ord">📦 Order</span><span data-l="agt">🧑‍💼 Agent</span></div>
+<div class="schat" id="schat"></div>
+<div class="inp"><span id="sinp"></span><i class="send" id="ssend">➤</i></div>
+</div>
+<div class="demo reel" data-reel="sup" aria-label="More support bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
+<p>A customer support bot. It answers from your documents, looks up order status by number and hands the chat to a live agent with the full transcript. Admins get a chat log.</p>
+<div class="tags"><span>Python</span><span>LangChain</span><span>Live agent handoff</span><span>Telegram</span></div>
+<ul class="built"><li>Answers from PDF, Word and text documents, with source citations</li><li>Order status lookup by order number, in private chats only</li><li>Live-agent handoff: staff reply inside Telegram, transcript included</li><li>Admin chat log with CSV export and escalation stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
 </article>
 
 </main>
@@ -426,6 +455,44 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
    a.innerHTML=(q.pg>=0?'<span class="mini"></span>':'')+'<span class="t"></span>';await typeInto(a.querySelector('.t'),q.a,22);
    await sleep(2300);
   }
+ }
+})();
+
+/* ---------- Support assistant ---------- */
+(async function(){
+ var chat=document.getElementById('schat'),inp=document.getElementById('sinp'),snd=document.getElementById('ssend'),lanes=[].slice.call(document.querySelectorAll('.lanes span'));
+ var VG=watchVis(chat.closest('.demo'));
+ function lane(k){lanes.forEach(function(l){var on=l.dataset.l===k;l.classList.toggle('on',on);if(on)pop(l);});}
+ async function ask(t){inp.className='typing';await typeInto(inp,t,28);await sleep(250);snd.classList.add('go');await sleep(220);snd.classList.remove('go');inp.className='';var b=bubble(chat,'q',t);inp.textContent='';await flipIn(b,inp.parentNode);await sleep(250);return b;}
+ while(true){await VG.gate();
+  chat.innerHTML='';lane(null);
+  await ask('How do I reset my password?');lane('ans');
+  var a=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');await sleep(650);
+  a.innerHTML='<span class="t"></span><em class="chip"></em>';
+  await typeInto(a.querySelector('.t'),'Open Settings → Security → Reset password.',20);
+  a.querySelector('.chip').textContent='from guide.pdf, p. 3 · cited';
+  await sleep(2000);
+  chat.innerHTML='';lane(null);
+  await ask('Where is my order 48213?');lane('ord');
+  a=bubble(chat,'a','<span class="scan-ind">📦 looking up order…</span>');await sleep(900);
+  a.innerHTML='<span class="t"></span><div class="trk"><div class="rail"><u></u></div><s>🚚</s><div class="st"><span>Packed</span><span>Shipped</span><span>Delivery</span></div></div><em class="chip"></em>';
+  await typeInto(a.querySelector('.t'),'Order #48*** shipped via BlueDart, due Thursday.',18);
+  var u=a.querySelector('u'),tr=a.querySelector('s'),sts=a.querySelectorAll('.st span');
+  sts[0].classList.add('on');await sleep(150);u.style.width='66%';tr.style.left='calc(66% - 8px)';await sleep(600);sts[1].classList.add('on');pop(sts[1]);
+  a.querySelector('.chip').textContent='looked up in 0.8 s · number masked in logs';
+  await sleep(2200);
+  chat.innerHTML='';lane(null);
+  await ask('Parcel arrived damaged, I want a refund');lane('agt');
+  a=bubble(chat,'a','I can’t decide refunds. Want a person to take over?<div class="kb"><span>🧑‍💼 Talk to a person</span></div>');await sleep(1100);
+  var btn=a.querySelector('.kb span');btn.classList.add('press');await sleep(450);btn.classList.remove('press');btn.textContent='✓ Requested';pop(btn);
+  await sleep(500);
+  bubble(chat,'esc','📨 Transcript sent to staff · <b>3</b> messages');await sleep(1000);
+  var ag=bubble(chat,'a','<span class="who">Priya · Support</span><span class="dots"><i></i><i></i><i></i></span>');await sleep(800);
+  ag.innerHTML='<span class="who">Priya · Support</span><span class="t"></span>';
+  await typeInto(ag.querySelector('.t'),'Hi, I’m Priya. So sorry! A replacement ships today.',20);
+  await sleep(900);bubble(chat,'q','Thank you!');await sleep(800);
+  bubble(chat,'esc','✓ Chat closed by the agent · saved to the chat log');
+  await sleep(2800);
  }
 })();
 
@@ -580,6 +647,34 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
    var s=a.querySelector('.cite');await c.type(s,'— Source: guide.pdf, p. 3');s.classList.add('glow');pop(r[1].lastChild);}],
   ['Group',group('Where is the setup guide?','See chapter 2.<span class="cite" style="color:#fff">— Source: guide.pdf, p. 4</span>')],
   ['Inline',inline('Docsragbot','warranty','Warranty: 12 months','The warranty lasts 12 months.<br>— Source: guide.pdf, p. 3')],
+  ['Invite code',invite]],
+ sup:[
+  ['Order lookup',async function(c){
+   c.note('Customer sends an order number');c.say('bb q','48213');await c.wait(600);
+   var r=rows(c,[['Status'],['Carrier'],['Due']]);
+   for(var i=0;i<r.length;i++){mark(r[i],'go','checking');await c.wait(350);}
+   mark(r[0],'ok','Shipped');await c.wait(300);mark(r[1],'ok','BlueDart');await c.wait(300);mark(r[2],'ok','Thursday');
+   c.note('Answered in under 3 s · number masked in logs','ok');await c.wait(1400);
+   c.say('bb q','99999');await c.wait(700);c.say('bb a unk','No order found with that number. Please check it and try again.');}],
+  ['Live agent',async function(c){
+   c.say('bb q','I need a person');await c.wait(700);
+   var b=c.say('bb a','Connecting you to the team.<div class="kb"><span>🧑‍💼 Talk to a person</span></div>');await c.wait(700);await press(c,b.querySelector('.kb span'));
+   c.note('Staff topic opened for this customer','ok');await c.wait(900);
+   c.say('bb a','<span class="who">Agent</span>Hi! How can I help?');await c.wait(900);
+   c.say('bb q','Where is my refund?');await c.wait(900);
+   c.say('bb a','<span class="who">Agent</span>Issued today ✓');await c.wait(800);
+   c.note('/done closes the chat','ok');}],
+  ['Chat log',async function(c){
+   c.note('Admin menu');var m=c.add('menu','<span>📊 Stats</span><span>📜 Chat log</span>');await c.wait(600);await press(c,m.children[1]);
+   c.clear();var r=rows(c,[['Reset password'],['Order 48***'],['Refund request'],['Lottery numbers']]);
+   var K=[['ok','answered'],['go','looked up'],['warn','escalated'],['warn','unanswered']];
+   for(var i=0;i<r.length;i++){await c.wait(350);mark(r[i],K[i][0],K[i][1]);}
+   await c.wait(600);c.note('⬇ Export as CSV','ok');}],
+  ['Documents',async function(c){
+   c.note('Admin uploads the help center');file(c,'help-center.pdf','PDF · Word · text');await c.wait(600);await progress(c,1300);
+   var r=rows(c,[['Returns policy'],['Shipping times'],['Password help']]);
+   for(var i=0;i<r.length;i++){await c.wait(300);mark(r[i],'ok','indexed ✓');}
+   await c.wait(400);c.say('bb a','✅ Ready. Answers cite the source page.');}],
   ['Invite code',invite]],
  daily:[
   ['Albums',async function(c){
