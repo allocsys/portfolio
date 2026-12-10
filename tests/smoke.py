@@ -62,6 +62,14 @@ with sync_playwright() as pw:
             print(f"WARN [{w}] horizontal overflow: scrollWidth {sw}")
             if "--strict-overflow" in sys.argv:
                 errors.append(f"[{w}] horizontal overflow {sw}")
+        for cid in ("faq", "rag", "daily", "support"):
+            pg.click(f'nav.top a[data-t="{cid}"]'); pg.wait_for_timeout(600)
+            shown = pg.evaluate("[...document.querySelectorAll('.card')].filter(c=>c.offsetParent).map(c=>c.id)")
+            if shown != [cid]:
+                errors.append(f"[{w}] #{cid} page shows {shown}")
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            if sw > w:
+                errors.append(f"[{w}] #{cid} horizontal overflow {sw}")
         errors += [f"[{w}] {l}" for l in logs]
         pg.close()
     b.close()
