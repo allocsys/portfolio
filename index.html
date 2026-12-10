@@ -227,6 +227,37 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 .kb span{display:block;margin-top:6px;text-align:center;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:5px;font-size:12px;transition:background .25s,transform .25s}
 .kb span.press{background:rgba(77,163,255,.25);transform:scale(.95)}
 .bb.esc b{font-weight:700}
+/* Telegram simulator */
+.demo.tg{height:380px;display:flex;flex-direction:column;font-size:13px}
+.tgh2{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.tgh2>div{min-width:0}
+.tgh2 b{display:block;font-size:13px;line-height:1.25}
+.tgh2 small{display:block;font-size:11px;line-height:1.25;color:var(--mute)}
+.tgh2 small.ty{color:var(--acc)}
+.tga{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:15px;background:linear-gradient(135deg,var(--acc),var(--ok))}
+.tgmsgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:10px}
+.tgmsgs>:first-child{margin-top:auto}
+.tgw{flex:none;display:flex;flex-direction:column;gap:3px;max-width:86%;opacity:0;transform:scale(.95);transition:opacity .3s,transform .3s}
+.tgw.show{opacity:1;transform:none}
+.tgw.in{align-self:flex-start;transform-origin:bottom left}
+.tgw.out{align-self:flex-end;transform-origin:bottom right}
+.tgm{padding:6px 10px 4px;border-radius:12px;line-height:1.4;overflow-wrap:anywhere}
+.tgw.in .tgm{background:var(--bubble);border-bottom-left-radius:3px}
+.tgw.out .tgm{background:var(--acc);color:#fff;border-bottom-right-radius:3px}
+.tgt{display:block;text-align:right;font-size:10px;opacity:.7;margin-top:1px}
+.tgt .tk{margin:0;color:inherit}
+.tgt .tk.rd{color:#cfe8ff;opacity:1}
+.tgkb{display:flex;flex-wrap:wrap;gap:3px}
+.tgkb span{flex:1 1 40%;min-width:0;text-align:center;padding:5px 6px;border-radius:8px;background:rgba(77,163,255,.18);color:var(--acc);font-size:12px;font-weight:600;transition:transform .2s,background .2s}
+.tgkb span.press{transform:scale(.94);background:rgba(77,163,255,.4)}
+.tgw.sys{align-self:center;max-width:100%}
+.tgw.sys .tgm{background:transparent;border:1px dashed var(--amber);color:var(--amber);font-size:11px;padding:3px 10px;border-radius:99px;text-align:center}
+.tgw.sys .tgt,.tgw.ty .tgt{display:none}
+.tgw.ty .tgm{padding:9px 12px}
+.tgdoc{display:flex;gap:8px;align-items:center}
+.tgdoc small{display:block;opacity:.8;font-size:10px}
+.tgm .chip{color:var(--ok)}
+.tgw.out .tgm .chip{color:#fff}
 </style>
 </head>
 <body>
@@ -259,6 +290,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <svg id="fwire"><path d=""></path></svg>
 </div>
 <div class="demo reel" data-reel="faq" aria-label="More FAQ bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
+<div class="demo tg" data-sim="faq" aria-label="Animated Telegram chat with the FAQ bot"></div>
 <p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
 <a class="try" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
@@ -275,6 +307,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="ra" id="ra"></div>
 </div>
 <div class="demo reel" data-reel="rag" aria-label="More document bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
+<div class="demo tg" data-sim="rag" aria-label="Animated Telegram chat with the document bot"></div>
 <p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
 <a class="try" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
@@ -299,6 +332,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="log" id="dlog"></div>
 </div>
 <div class="demo reel" data-reel="daily" aria-label="More update bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
+<div class="demo tg" data-sim="daily" aria-label="Animated Telegram chat with the update bot"></div>
 <p>Posts scheduled text, image and album updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
 <a class="try" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>Postgres</span></div>
@@ -313,6 +347,7 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="inp"><span id="sinp"></span><i class="send" id="ssend">➤</i></div>
 </div>
 <div class="demo reel" data-reel="sup" aria-label="More support bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
+<div class="demo tg" data-sim="sup" aria-label="Animated Telegram chat with the support bot"></div>
 <p>A customer support bot. It answers from your documents, looks up order status by number and hands the chat to a live agent with the full transcript. Admins get a chat log.</p>
 <a class="try" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Live agent handoff</span><span>Telegram</span></div>
@@ -704,6 +739,65 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   ['Invite code',invite]]
  };
  Object.keys(R).forEach(function(k){var el=document.querySelector('[data-reel="'+k+'"]');if(el)make(el,R[k])});
+})();
+</script>
+<script>
+/* ---------- Telegram simulator ---------- */
+(function(){
+ var pad=function(n){return(n<10?'0':'')+n};
+ function TG(root,name,icon){
+  root.innerHTML='<div class="tgh2"><i class="tga">'+icon+'</i><div><b>'+name+'</b><small>bot</small></div></div><div class="tgmsgs"></div><div class="inp"><span></span><i class="send">➤</i></div>';
+  var box=root.querySelector('.tgmsgs'),st=root.querySelector('small'),inp=root.querySelector('.inp span'),snd=root.querySelector('.send'),mn=0,VG=watchVis(root),t={gate:VG.gate};
+  function clock(){mn++;var m=581+(mn>>1);return pad((m/60|0)%24)+':'+pad(m%60)}
+  function add(side,html,kb){
+   var w=document.createElement('div');w.className='tgw '+side;
+   w.innerHTML='<div class="tgm"><span class="tx">'+html+'</span><span class="tgt">'+clock()+(side==='out'?' <b class="tk">✓</b>':'')+'</span></div>'+(kb?'<div class="tgkb">'+kb.map(function(k){return'<span>'+k+'</span>'}).join('')+'</div>':'');
+   box.appendChild(w);
+   while(box.children.length>1&&box.scrollHeight>box.clientHeight+1)box.removeChild(box.firstChild);
+   requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('show')})});
+   return w;
+  }
+  function read(){[].forEach.call(box.querySelectorAll('.out .tk:not(.rd)'),function(k){k.textContent='✓✓';k.classList.add('rd');pop(k)})}
+  t.clear=function(){box.innerHTML='';inp.textContent='';inp.className='';st.textContent='bot';st.className=''};
+  t.user=async function(text){
+   await VG.gate();inp.className='typing';await typeInto(inp,text,26);await sleep(220);
+   snd.classList.add('go');await sleep(200);snd.classList.remove('go');inp.className='';inp.textContent='';
+   var w=add('out',text);await sleep(300);return w;
+  };
+  t.doc=async function(name,meta){
+   await VG.gate();await sleep(500);
+   var w=add('out','<span class="tgdoc"><span>📄</span><span><b>'+name+'</b><small>'+meta+'</small></span></span>');await sleep(400);return w;
+  };
+  t.bot=async function(html,o){
+   o=o||{};await VG.gate();read();st.textContent='typing…';st.className='ty';
+   var d=add('in ty','<span class="dots"><i></i><i></i><i></i></span>');
+   await sleep(o.ms||900);d.remove();st.textContent='bot';st.className='';
+   var w=add('in',html,o.kb);await sleep(o.after||700);return w;
+  };
+  t.edit=async function(w,html){await sleep(500);var tx=w.querySelector('.tx');if(tx){tx.innerHTML=html;pop(w.querySelector('.tgm'))}await sleep(600);};
+  t.sys=async function(html){await VG.gate();var w=add('sys',html);await sleep(800);return w;};
+  t.press=async function(w,i){
+   var b=w.querySelectorAll('.tgkb span')[i];if(!b)return;
+   b.classList.add('press');await sleep(450);b.classList.remove('press');await sleep(250);
+  };
+  return t;
+ }
+ function run(key,name,icon,scn){
+  var root=document.querySelector('[data-sim="'+key+'"]');if(!root)return;
+  var t=TG(root,name,icon);
+  (async function(){while(true){await t.gate();t.clear();await sleep(500);await scn(t);await sleep(3200);}})();
+ }
+ run('faq','FAQ Bot','❓',async function(t){
+  await t.user('/start');
+  var m=await t.bot('Hi! Ask me anything from our FAQ. 👋',{kb:['🕘 Opening hours','🚚 Shipping','↩️ Returns']});
+  await t.press(m,1);
+  await t.bot('Shipping takes 2–4 business days.<em class="chip">from FAQ document</em>');
+  await t.user('Do you ship abroad?');
+  await t.bot('Sorry, I don’t have an answer for that yet. I’ll pass it to the team.<span class="unk"><em class="chip">fallback · logged as unanswered</em></span>');
+  await t.user('can i return something?');
+  await t.bot('Yes, returns are accepted within 30 days.<em class="chip">from FAQ document</em>');
+ });
+ /* scenarios:end */
 })();
 </script>
 </body>
