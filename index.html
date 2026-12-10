@@ -797,6 +797,39 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
   await t.user('can i return something?');
   await t.bot('Yes, returns are accepted within 30 days.<em class="chip">from FAQ document</em>');
  });
+ run('rag','Docs Bot','📚',async function(t){
+  await t.doc('guide.pdf','24 pages · PDF');
+  var m=await t.bot('📥 Reading guide.pdf…',{ms:700,after:200});
+  await t.edit(m,'✅ Indexed 24 pages. Ask me anything.');
+  await t.user('How long is the warranty?');
+  m=await t.bot('The warranty lasts 12 months.<em class="chip">📎 guide.pdf, p. 3</em>',{kb:['📎 Show sources']});
+  await t.press(m,0);
+  await t.user('Who won the 1998 World Cup?');
+  await t.bot('I don’t know. That isn’t in your documents.<span class="unk"><em class="chip">low retrieval confidence</em></span>');
+ });
+ run('daily','Daily Update Bot','🗓',async function(t){
+  await t.user('/add');
+  await t.bot('New update. Send the text.');
+  await t.user('Morning tip: plan your top 3 tasks ☀️');
+  var m=await t.bot('Got it. Add a photo?',{kb:['🖼 Add photo','Skip']});
+  await t.press(m,1);
+  m=await t.bot('When should it go out?',{kb:['09:00','Now','Pick time']});
+  await t.press(m,0);
+  await t.bot('✅ Scheduled for 09:00 · Team channel<em class="chip">every dispatch is logged</em>');
+  await t.sys('⏰ 09:00 · scheduler fired');
+  await t.bot('📣 Posted to Team channel<em class="chip">logged #1001 · no double sends</em>',{ms:600});
+ });
+ run('sup','Support Assistant','🎧',async function(t){
+  await t.user('Where is my order 48213?');
+  await t.bot('📦 Order #48*** shipped via BlueDart, due Thursday.<em class="chip">looked up in 0.8 s</em>');
+  await t.user('My parcel arrived damaged, I want a refund');
+  var m=await t.bot('I can’t decide refunds. Want a person to take over?',{kb:['🧑‍💼 Talk to a person']});
+  await t.press(m,0);
+  await t.sys('📨 Transcript sent to staff · 3 messages');
+  await t.bot('<span class="who">Priya · Support</span>Hi, I’m Priya. So sorry! A replacement ships today.',{ms:1100});
+  await t.user('Thank you!');
+  await t.sys('✓ Chat closed by the agent · saved to the chat log');
+ });
  /* scenarios:end */
 })();
 </script>
