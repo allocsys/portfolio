@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 header{max-width:1100px;margin:0 auto;padding:64px 20px 24px}
 h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
 header p{color:var(--mute);max-width:640px;margin:0}
-main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card h2{margin:0;font-size:20px}
 .card p{margin:0;color:var(--mute);font-size:15px}
@@ -112,14 +112,6 @@ main{max-width:1100px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:20px
 /* page polish */
 h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hg 9s linear infinite}
 @keyframes hg{to{background-position:-300% 0}}
-.js .card{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,border-color .3s,box-shadow .3s}
-.js .card:nth-child(1){transform:translateX(-40px)}
-.js .card:nth-child(2){transform:translateX(40px)}
-.js .card:nth-child(3){transform:translateY(40px) scale(.96)}
-.js .card.show{opacity:1;transform:none}
-@media (max-width:700px){.js .card:nth-child(1),.js .card:nth-child(2){transform:translateY(26px)}.js .card.show{transform:none}}
-.js .card:nth-child(2){transition-delay:.12s,.12s,0s,0s}.js .card:nth-child(3){transition-delay:.24s,.24s,0s,0s}
-.card.show:hover{border-color:var(--acc);box-shadow:0 10px 34px rgba(77,163,255,.14)}
 /* FAQ input + meter */
 .inp{display:flex;align-items:center;justify-content:space-between;margin:0 10px 10px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12px;min-height:32px}
 .inp span:empty::before{content:"Message";color:var(--mute)}
@@ -154,7 +146,6 @@ h1{background:linear-gradient(90deg,var(--text),var(--acc),var(--ok),var(--text)
 .tgh i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--ok));flex:none}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:13px}
 /* nav + links */
-html{scroll-padding-top:60px;scroll-behavior:smooth}
 nav.top{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--line)}
 @supports (background:color-mix(in srgb,red,blue)){nav.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
 nav.top .in{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
@@ -162,12 +153,9 @@ nav.top .in::-webkit-scrollbar{display:none}
 nav.top a{flex:none;white-space:nowrap;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid transparent}
 nav.top a:hover{color:var(--text)}
 nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
-nav.top .sp{flex:1 0 8px}
-nav.top a.go{color:var(--acc);border-color:var(--acc)}
 @media (max-width:480px){nav.top .in{padding:8px 12px}nav.top a{padding:6px 10px;font-size:13px}}
 .try{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:var(--acc);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
 .try:hover{filter:brightness(1.1)}
-.card.on{border-color:var(--acc)}
 /* feature reels */
 .reel{height:292px;display:flex;flex-direction:column;font-size:12px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -258,14 +246,30 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 .tgdoc small{display:block;opacity:.8;font-size:10px}
 .tgm .chip{color:var(--ok)}
 .tgw.out .tgm .chip{color:#fff}
+/* hub + one page per bot */
+#home{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tile h2{margin:0;font-size:18px}
+.tile p{margin:0;flex:1;color:var(--mute);font-size:14px}
+.tile .tga{width:44px;height:44px;font-size:22px}
+.tile:hover{border-color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.alt{color:var(--acc);text-decoration:none;font-size:14px;padding:8px 6px}
+.card .try{align-self:flex-start}
+.panels{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.panel{min-width:0}
+.panel h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.panel .demo{height:440px}
+.info{display:flex;flex-direction:column;gap:12px}
+.js .card{display:none}
+.js .card.show{display:flex;animation:ln .3s}
+.js body.bot #home,.js body.bot header{display:none}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <nav class="top" aria-label="Sections"><div class="in">
-<a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a>
-<span class="sp"></span>
-<a class="go" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">FAQ bot ↗</a><a class="go" href="https://t.me/Docsragbot" target="_blank" rel="noopener">RAG bot ↗</a><a class="go" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Daily bot ↗</a><a class="go" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Support bot ↗</a>
+<a href="#" data-t="">All bots</a><a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a>
 </div></nav>
 <header>
 <h1>Telegram AI &amp; automation bots</h1>
@@ -273,8 +277,22 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 </header>
 <main>
 
+<section id="home" aria-label="Choose a bot">
+<div class="tile"><i class="tga" aria-hidden="true">❓</i><h2>FAQ Chatbot</h2><p>Answers only from your FAQ document.</p><div class="acts"><a class="try" href="#faq">Open demo</a><a class="alt" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
+<div class="tile"><i class="tga" aria-hidden="true">📚</i><h2>RAG Knowledge Bot</h2><p>Answers from your PDFs and guides, with sources.</p><div class="acts"><a class="try" href="#rag">Open demo</a><a class="alt" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
+<div class="tile"><i class="tga" aria-hidden="true">🗓</i><h2>Daily Update Bot</h2><p>Posts scheduled updates to your chats.</p><div class="acts"><a class="try" href="#daily">Open demo</a><a class="alt" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
+<div class="tile"><i class="tga" aria-hidden="true">🎧</i><h2>Support Assistant</h2><p>Order lookup and live agent handoff.</p><div class="acts"><a class="try" href="#support">Open demo</a><a class="alt" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
+</section>
+
 <article class="card" id="faq">
 <h2>FAQ Chatbot</h2>
+<p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
+<a class="try" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+<div class="panels">
+<section class="panel"><h3>Chat</h3>
+<div class="demo tg" data-sim="faq" aria-label="Animated Telegram chat with the FAQ bot"></div>
+</section>
+<section class="panel"><h3>How it works</h3>
 <div class="demo faq" aria-label="Animated FAQ bot demo">
 <div class="docpane" id="fdoc">
 <div class="dh"><span>📄 <b>FAQ document</b></span><span>logged <b id="fcnt">0</b> · answered <b id="fans">0</b></span></div>
@@ -289,16 +307,26 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="inp"><span id="finp"></span><i class="send" id="fsend">➤</i></div>
 <svg id="fwire"><path d=""></path></svg>
 </div>
+</section>
+<section class="panel"><h3>Features</h3>
 <div class="demo reel" data-reel="faq" aria-label="More FAQ bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
-<div class="demo tg" data-sim="faq" aria-label="Animated Telegram chat with the FAQ bot"></div>
-<p>Answers only from a supplied FAQ document. When nothing matches, it uses an editable fallback reply instead of guessing.</p>
-<a class="try" href="https://t.me/Telegfaqbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+</section>
+</div>
+<div class="info">
 <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Telegram Bot API</span></div>
 <ul class="built"><li>Strict answer-from-document logic with editable fallback</li><li>Search by meaning and a cache for rephrased questions</li><li>Follow-up questions, group and inline modes</li><li>FAQ upload from Telegram (Word, text, Markdown)</li><li>Question logs and stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</div>
 </article>
 
 <article class="card" id="rag">
 <h2>RAG Knowledge Bot</h2>
+<p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
+<a class="try" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+<div class="panels">
+<section class="panel"><h3>Chat</h3>
+<div class="demo tg" data-sim="rag" aria-label="Animated Telegram chat with the document bot"></div>
+</section>
+<section class="panel"><h3>How it works</h3>
 <div class="demo rag" aria-label="Animated document search demo">
 <div class="rq" id="rq"></div>
 <div class="shelf" id="shelf">
@@ -306,16 +334,26 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 </div>
 <div class="ra" id="ra"></div>
 </div>
+</section>
+<section class="panel"><h3>Features</h3>
 <div class="demo reel" data-reel="rag" aria-label="More document bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
-<div class="demo tg" data-sim="rag" aria-label="Animated Telegram chat with the document bot"></div>
-<p>Retrieves passages from PDFs and guides, answers using that context, and says "I don't know" when retrieval confidence is low.</p>
-<a class="try" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+</section>
+</div>
+<div class="info">
 <div class="tags"><span>Python</span><span>LangChain</span><span>Vector search</span><span>Telegram</span></div>
 <ul class="built"><li>PDF, Word and text upload from Telegram, with OCR for scans</li><li>Retrieval-grounded answers with source citations</li><li>Says so when the answer isn't in the documents</li><li>Follow-up questions, group, inline and guest chat modes</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</div>
 </article>
 
 <article class="card" id="daily">
 <h2>Daily Update Bot</h2>
+<p>Posts scheduled text, image and album updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
+<a class="try" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+<div class="panels">
+<section class="panel"><h3>Chat</h3>
+<div class="demo tg" data-sim="daily" aria-label="Animated Telegram chat with the update bot"></div>
+</section>
+<section class="panel"><h3>How it works</h3>
 <div class="demo daily" aria-label="Animated scheduled update demo">
 <div class="top">
 <div class="clk" id="dclk">
@@ -331,27 +369,40 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <div class="dchat" id="dchat"></div>
 <div class="log" id="dlog"></div>
 </div>
+</section>
+<section class="panel"><h3>Features</h3>
 <div class="demo reel" data-reel="daily" aria-label="More update bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
-<div class="demo tg" data-sim="daily" aria-label="Animated Telegram chat with the update bot"></div>
-<p>Posts scheduled text, image and album updates. Content comes from admins or a spreadsheet, and every dispatch is logged.</p>
-<a class="try" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+</section>
+</div>
+<div class="info">
 <div class="tags"><span>JavaScript</span><span>Cron scheduling</span><span>Google Sheets</span><span>Postgres</span></div>
 <ul class="built"><li>Guided add-update form with photo albums</li><li>Several chats and subscribers, no double sends</li><li>Admin screens: status, scheduled, subscribers, settings</li><li>Dispatch log, retries and catch-up of missed runs</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</div>
 </article>
 
 <article class="card" id="support">
 <h2>Support Assistant</h2>
+<p>A customer support bot. It answers from your documents, looks up order status by number and hands the chat to a live agent with the full transcript. Admins get a chat log.</p>
+<a class="try" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+<div class="panels">
+<section class="panel"><h3>Chat</h3>
+<div class="demo tg" data-sim="sup" aria-label="Animated Telegram chat with the support bot"></div>
+</section>
+<section class="panel"><h3>How it works</h3>
 <div class="demo sup" aria-label="Animated support bot demo">
 <div class="lanes"><span data-l="ans">💬 Answer</span><span data-l="ord">📦 Order</span><span data-l="agt">🧑‍💼 Agent</span></div>
 <div class="schat" id="schat"></div>
 <div class="inp"><span id="sinp"></span><i class="send" id="ssend">➤</i></div>
 </div>
+</section>
+<section class="panel"><h3>Features</h3>
 <div class="demo reel" data-reel="sup" aria-label="More support bot features, animated"><div class="tabs"></div><div class="stage"></div></div>
-<div class="demo tg" data-sim="sup" aria-label="Animated Telegram chat with the support bot"></div>
-<p>A customer support bot. It answers from your documents, looks up order status by number and hands the chat to a live agent with the full transcript. Admins get a chat log.</p>
-<a class="try" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Try the demo bot ↗</a>
+</section>
+</div>
+<div class="info">
 <div class="tags"><span>Python</span><span>LangChain</span><span>Live agent handoff</span><span>Telegram</span></div>
 <ul class="built"><li>Answers from PDF, Word and text documents, with source citations</li><li>Order status lookup by order number, in private chats only</li><li>Live-agent handoff: staff reply inside Telegram, transcript included</li><li>Admin chat log with CSV export and escalation stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</div>
 </article>
 
 </main>
@@ -360,10 +411,6 @@ nav.top a.go{color:var(--acc);border-color:var(--acc)}
 <script>
 var sleep=function(ms){return new Promise(function(r){setTimeout(function(){(function w(){document.hidden?setTimeout(w,300):r()})()},ms)})};
 function watchVis(el){var o={v:true};if(el&&'IntersectionObserver' in window)new IntersectionObserver(function(en){o.v=en[en.length-1].isIntersecting},{threshold:0}).observe(el);o.gate=async function(){while(!o.v||document.hidden)await sleep(250)};return o}
-var cards=[].slice.call(document.querySelectorAll('.card'));
-if('IntersectionObserver' in window){var ro=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('show');ro.unobserve(x.target);}})},{threshold:.12});cards.forEach(function(c){ro.observe(c)});}
-else cards.forEach(function(c){c.classList.add('show')});
-
 /* page-level scroll progress */
 var prog=document.getElementById('prog');
 addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';},{passive:true});
@@ -442,7 +489,7 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
 (async function(){
  var rq=document.getElementById('rq'),ra=document.getElementById('ra'),shelf=document.getElementById('shelf'),mag=document.getElementById('mag'),demo=shelf.parentNode;
  var vis=true;
- if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting},{threshold:0}).observe(demo);
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[en.length-1].isIntersecting},{threshold:0}).observe(demo);
  async function gate(){while(!vis||document.hidden)await sleep(250);}
  var pages=[];
  var T=['<b></b><u></u><i></i><i></i><i></i><i></i>','<b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i>','<b></b><i></i><i></i><u></u><i></i><i></i>','<b></b><i></i><i></i><i></i><i></i><i></i><i></i>','<b></b><u></u><i></i><i></i><i></i><i></i>'],C=['#4da3ff','#e0788a','#3fb68b','#e0a030','#9b7bff'],R=[-3,2,-1.5,3,-2];
@@ -578,29 +625,18 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
 })();
 </script>
 <script>
+/* ---------- one page per bot (#faq, #rag, #daily, #support) ---------- */
 (function(){
- var links=[].slice.call(document.querySelectorAll('nav.top a[data-t]'));
- var cards=links.map(function(a){return document.getElementById(a.getAttribute('data-t'))});
- var hold=0,cur=null,tick=false,pinned=false;
- function set(id){
-  if(id===cur)return;cur=id;
-  links.forEach(function(a){var on=a.getAttribute('data-t')===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');var box=a.parentNode;if(box.scrollWidth>box.clientWidth){box.scrollLeft=a.offsetLeft-12}}else a.removeAttribute('aria-current')});
-  cards.forEach(function(c){c.classList.toggle('on',c.id===id)});
+ var cards=[].slice.call(document.querySelectorAll('.card')),links=[].slice.call(document.querySelectorAll('nav.top a[data-t]'));
+ function route(){
+  var id=location.hash.slice(1);if(!cards.some(function(c){return c.id===id}))id='';
+  document.body.classList.toggle('bot',!!id);
+  cards.forEach(function(c){c.classList.toggle('show',c.id===id)});
+  links.forEach(function(a){var on=a.getAttribute('data-t')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  scrollTo(0,0);
  }
- function update(){
-  tick=false;if(Date.now()<hold)return;
-  var vh=innerHeight,vis=[];
-  cards.forEach(function(c){var r=c.getBoundingClientRect();var h=Math.min(r.bottom,vh)-Math.max(r.top,60);if(h>0&&h/Math.min(r.height,vh-60)>.5)vis.push({id:c.id,top:Math.round(r.top),mid:Math.abs((r.top+r.bottom)/2-vh/2)})});
-  if(!vis.length){set(null);return}
-  var sameRow=vis.length>1&&vis.every(function(v){return Math.abs(v.top-vis[0].top)<24});
-  if(sameRow){if(!pinned)set(null);return}
-  vis.sort(function(a,b){return a.mid-b.mid});set(vis[0].id);
- }
- function req(){if(!tick){tick=true;requestAnimationFrame(update)}}
- links.forEach(function(a){a.addEventListener('click',function(){hold=Date.now()+900;pinned=true;set(a.getAttribute('data-t'))})});
- ['wheel','touchmove','keydown'].forEach(function(e){addEventListener(e,function(){pinned=false},{passive:true})});
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);setTimeout(req,500);setTimeout(req,1500);
- update();
+ addEventListener('hashchange',route);addEventListener('load',function(){scrollTo(0,0)});
+ route();
 })();
 </script>
 <script>
