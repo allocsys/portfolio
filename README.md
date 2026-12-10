@@ -1,8 +1,8 @@
-# Portfolio
+# Projects
 
 Single-page showcase of three freelance Telegram bot projects.
 
-**Live:** https://allocsys.github.io/portfolio/
+**Live:** https://allocsys.github.io/projects/
 
 ## Projects shown
 
