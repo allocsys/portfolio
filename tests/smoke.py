@@ -7,6 +7,8 @@ html = (ROOT / "index.html").read_text(encoding="utf-8")
 errors = []
 
 # --- static checks ---
+# External links: Telegram demo bots, and the plugin guide web demo.
+ALLOWED_LINKS = ("https://t.me/", "https://plugin-guide.onrender.com")
 if len(html.encode()) > 150_000:
     errors.append("index.html over 150 KB budget")
 for tag in ('<meta charset', 'name="viewport"', '<title>', 'name="description"'):
@@ -30,7 +32,7 @@ if dups: errors.append(f"duplicate ids: {sorted(dups)}")
 for h in p.hrefs:
     if h.startswith("#") and len(h) > 1 and h[1:] not in p.ids:
         errors.append(f"broken anchor {h}")
-    if h.startswith("http") and not h.startswith("https://t.me/"):
+    if h.startswith("http") and not h.startswith(ALLOWED_LINKS):
         errors.append(f"unexpected external link {h}")
     if h.startswith("http://"):
         errors.append(f"insecure link {h}")
@@ -54,7 +56,7 @@ with sync_playwright() as pw:
         pg.on("console", lambda m: m.type == "error" and logs.append(f"console: {m.text}"))
         pg.on("requestfailed", lambda r: logs.append(f"requestfailed: {r.url}"))
         pg.goto(url); pg.wait_for_timeout(2500)
-        for cid in ("faq", "rag", "daily"):
+        for cid in ("faq", "rag", "daily", "support", "guide"):
             if pg.locator(f"#{cid}").count() != 1:
                 errors.append(f"[{w}] missing #{cid}")
         sw = pg.evaluate("document.documentElement.scrollWidth")
@@ -62,7 +64,7 @@ with sync_playwright() as pw:
             print(f"WARN [{w}] horizontal overflow: scrollWidth {sw}")
             if "--strict-overflow" in sys.argv:
                 errors.append(f"[{w}] horizontal overflow {sw}")
-        for cid in ("faq", "rag", "daily", "support"):
+        for cid in ("faq", "rag", "daily", "support", "guide"):
             pg.click(f'nav.top a[data-t="{cid}"]'); pg.wait_for_timeout(600)
             shown = pg.evaluate("[...document.querySelectorAll('.card')].filter(c=>c.offsetParent).map(c=>c.id)")
             if shown != [cid]:
