@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className="js"</script>
-<title>Freelance Portfolio · Telegram AI Bots</title>
-<meta name="description" content="Animated showcase of Telegram bot projects: FAQ bot, RAG bot, support assistant and scheduled daily updates. Demo data only.">
+<title>Freelance Portfolio · AI Bots &amp; Tools</title>
+<meta name="description" content="Animated showcase of freelance projects: FAQ bot, RAG bot, support assistant, scheduled daily updates and a menu-driven plugin guide. Demo data only.">
 <style>
 :root{--bg:#0e1116;--card:#161b22;--line:#262d38;--text:#e6edf3;--mute:#8b96a5;--acc:#4da3ff;--ok:#3fb68b;--amber:#e0a030;--bubble:#1f2a38;--pg:#e8edf4}
 @media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--line:#dde3ea;--text:#14202e;--mute:#5b6b7c;--acc:#1569d6;--ok:#17855f;--amber:#b87400;--bubble:#e8eff7;--pg:#ffffff}}
@@ -215,6 +215,24 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 .kb span{display:block;margin-top:6px;text-align:center;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:5px;font-size:12px;transition:background .25s,transform .25s}
 .kb span.press{background:rgba(77,163,255,.25);transform:scale(.95)}
 .bb.esc b{font-weight:700}
+/* Plugin guide */
+.demo.gd{height:440px;display:flex;flex-direction:column;padding:12px;gap:8px;overflow:hidden}
+.gpl{display:flex;gap:6px}
+.gpl span{flex:1;text-align:center;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:6px 4px;color:var(--mute);background:var(--card);transition:color .25s,border-color .25s,background .25s}
+.gpl span.on{color:var(--text);border-color:var(--acc);background:rgba(77,163,255,.18)}
+.gd .field small{color:var(--mute);font-size:11px;margin-right:8px;flex:none}
+.gd .field span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd .field em{font-style:normal;color:var(--mute);flex:none}
+.gres{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px;opacity:.35;transition:opacity .3s}
+.gres.in{opacity:1}
+.gres h4{margin:0;font-size:14px}
+.gl{flex:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;font-size:12px;line-height:1.4}
+.gl.in{opacity:1;transform:none}
+.gl u{display:block;text-decoration:none;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:1px}
+.gl.st{border:1px solid var(--ok);background:rgba(63,182,139,.12);border-radius:8px;padding:6px 8px}
+.gl.wt{border:1px solid var(--amber);background:rgba(224,160,48,.1);border-radius:8px;padding:6px 8px}
+.gl i.rf{font-style:normal;margin-left:5px;padding:0 6px;border-radius:99px;font-size:10px;background:rgba(77,163,255,.2);color:var(--acc)}
+.gl.sr2{color:var(--mute)}
 /* Telegram simulator */
 .demo.tg{height:380px;display:flex;flex-direction:column;font-size:13px}
 .tgh2{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -297,11 +315,11 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <body>
 <div id="prog"></div>
 <nav class="top" aria-label="Sections"><div class="in">
-<a href="#" data-t="">All bots</a><a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a>
+<a href="#" data-t="">All bots</a><a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a><a href="#guide" data-t="guide">Plugin guide</a>
 </div></nav>
 <header>
-<h1>Telegram AI &amp; automation bots</h1>
-<p>Four freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
+<h1>AI &amp; automation bots and tools</h1>
+<p>Five freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
 </header>
 <main>
 
@@ -310,6 +328,7 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <div class="tile"><i class="tga" aria-hidden="true">📚</i><h2>RAG Knowledge Bot</h2><p>Answers from your PDFs and guides, with sources.</p><div class="acts"><a class="try" href="#rag">Open demo</a><a class="alt" href="https://t.me/Docsragbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
 <div class="tile"><i class="tga" aria-hidden="true">🗓</i><h2>Daily Update Bot</h2><p>Posts scheduled updates to your chats.</p><div class="acts"><a class="try" href="#daily">Open demo</a><a class="alt" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
 <div class="tile"><i class="tga" aria-hidden="true">🎧</i><h2>Support Assistant</h2><p>Order lookup and live agent handoff.</p><div class="acts"><a class="try" href="#support">Open demo</a><a class="alt" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
+<div class="tile"><i class="tga" aria-hidden="true">🎚</i><h2>Plugin Guide</h2><p>Menu-driven mixing advice from your own notes.</p><div class="acts"><a class="try" href="#guide">Open demo</a><a class="alt" href="https://plugin-guide.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div></div>
 </section>
 
 <article class="card" id="faq">
@@ -430,6 +449,35 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <div class="info">
 <div class="tags"><span>Python</span><span>LangChain</span><span>Live agent handoff</span><span>Telegram</span></div>
 <ul class="built"><li>Answers from PDF, Word and text documents, with source citations</li><li>Order status lookup by order number, in private chats only</li><li>Live-agent handoff: staff reply inside Telegram, transcript included</li><li>Admin chat log with CSV export and escalation stats</li><li>Passphrase and single-use invite codes with roles</li></ul>
+</div>
+</article>
+
+<article class="card" id="guide">
+<h2>Plugin Guide</h2>
+<p>A web tool for music producers. Pick a plugin, a setting and a style from menus, no typing. Advice comes only from your own notes, presets and tutorials, and every point shows its source.</p>
+<a class="try" href="https://plugin-guide.onrender.com" target="_blank" rel="noopener">Try the live demo ↗</a>
+<div class="panels">
+<section class="panel"><h3>How it works</h3>
+<div class="demo gd" aria-label="Animated plugin guide demo">
+<div class="gpl"><span>EQ</span><span>Compressor</span><span>Reverb</span></div>
+<div class="field"><small>Setting</small><span id="gset"></span><em>▾</em></div>
+<div class="field"><small>Style</small><span id="gsty"></span><em>▾</em></div>
+<div class="gres" id="gres">
+<h4 id="gtt">Pick a plugin and a setting</h4>
+<div class="gl"><u>How it works</u><span></span></div>
+<div class="gl st"><u></u><span></span></div>
+<div class="gl wt"><u>Watch out</u><span></span></div>
+<div class="gl sr2"><u>Sources</u><span></span></div>
+</div>
+</div>
+</section>
+<section class="panel"><h3>Features</h3>
+<div class="demo reel" data-reel="guide" aria-label="More plugin guide features, animated"><div class="tabs"></div><div class="stage"></div></div>
+</section>
+</div>
+<div class="info">
+<div class="tags"><span>Python</span><span>Tornado</span><span>Markdown notes</span><span>Postgres</span></div>
+<ul class="built"><li>Menus for plugin, setting and style: nothing to type</li><li>Answers built only from your own notes, presets and tutorials</li><li>Numbered sources on every point; says so when a style has no note</li><li>Upload, check and replace notes from the browser</li><li>Notes kept in Postgres, free-tier hosting</li></ul>
 </div>
 </article>
 
@@ -653,7 +701,34 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
 })();
 </script>
 <script>
-/* ---------- one page per bot (#faq, #rag, #daily, #support) ---------- */
+/* ---------- Plugin guide ---------- */
+(async function(){
+ var demo=document.querySelector('.demo.gd');if(!demo)return;
+ var pills=[].slice.call(demo.querySelectorAll('.gpl span')),fs=document.getElementById('gset'),fy=document.getElementById('gsty'),res=document.getElementById('gres'),tt=document.getElementById('gtt'),ls=[].slice.call(res.querySelectorAll('.gl'));
+ var VG=watchVis(demo);
+ var C=[
+  {p:0,s:'Low cut (high-pass)',y:'Hip-hop',how:'Removes everything below the cutoff and keeps headroom.',stl:'Vocals: 90–120 Hz. Leave the 808 unfiltered.',wt:'Judge it with the full mix playing, not soloed.',src:'1 Note: high-pass filtering'},
+  {p:1,s:'Ratio',y:'Rock',how:'Sets how hard the signal above the threshold is reduced.',stl:'Drums 4:1, plus parallel compression at 8:1.',wt:'A high ratio with a low threshold flattens the dynamics.',src:'1 Presets: compressor ratio'},
+  {p:2,s:'Pre-delay',y:'Pop',how:'The gap before the reverb starts, so the dry sound stays clear.',stl:'Vocals: 20–40 ms.',wt:'Above about 80 ms it sounds like a separate echo.',src:'1 Tutorial: pre-delay'}
+ ];
+ function line(l,label,text,ref){if(label!==null)l.querySelector('u').textContent=label;l.querySelector('span').innerHTML=text+(ref?'<i class="rf">'+ref+'</i>':'');}
+ while(true){
+  for(var i=0;i<C.length;i++){
+   var c=C[i];await VG.gate();
+   pills.forEach(function(x){x.classList.remove('on')});fs.textContent='';fy.textContent='';res.classList.remove('in');ls.forEach(function(l){l.classList.remove('in')});tt.textContent='Pick a plugin and a setting';
+   await sleep(600);
+   pills[c.p].classList.add('on');pop(pills[c.p]);await sleep(800);
+   await typeInto(fs,c.s,30);pop(fs);await sleep(650);
+   await typeInto(fy,c.y,30);pop(fy);await sleep(700);
+   tt.textContent=pills[c.p].textContent+': '+c.s;res.classList.add('in');
+   line(ls[0],null,c.how,1);line(ls[1],'For '+c.y,c.stl,1);line(ls[2],null,c.wt,1);line(ls[3],null,c.src,0);
+   for(var k=0;k<ls.length;k++){await sleep(520);ls[k].classList.add('in');}
+   await sleep(3200);
+  }
+ }
+})();
+
+/* ---------- one page per bot (#faq, #rag, #daily, #support, #guide) ---------- */
 (function(){
  var cards=[].slice.call(document.querySelectorAll('.card')),links=[].slice.call(document.querySelectorAll('nav.top a[data-t]'));
  function route(){
@@ -666,7 +741,7 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  cards.forEach(function(card){
   var wrap=card.querySelector('.panels');if(!wrap)return;
   var ps=[].filter.call(wrap.children,function(e){return e.classList.contains('panel')});
-  var seg=document.createElement('div');seg.className='seg';seg.setAttribute('role','tablist');
+  var seg=document.createElement('div');seg.className='seg';seg.setAttribute('role','tablist');seg.style.gridTemplateColumns='repeat('+ps.length+',1fr)';
   var btns=ps.map(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=p.querySelector('h3').textContent;b.onclick=function(){sel(i)};seg.appendChild(b);return b});
   function sel(i){ps.forEach(function(p,k){p.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false')})}
   wrap.insertBefore(seg,wrap.firstChild);sel(0);
@@ -786,6 +861,23 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
    for(var i=0;i<r.length;i++){await c.wait(300);mark(r[i],'ok','indexed ✓');}
    await c.wait(400);c.say('bb a','✅ Ready. Answers cite the source page.');}],
   ['Invite code',invite]],
+ guide:[
+  ['Your notes',async function(c){
+   c.note('Owner opens the admin page');file(c,'10-eq-shelves.md','Markdown · note');await c.wait(600);
+   var r=rows(c,[['Front matter','checking'],['Plugin and setting','checking'],['Styles','checking']]);
+   await c.wait(500);mark(r[0],'ok','valid ✓');await c.wait(400);mark(r[1],'ok','EQ · Shelves');await c.wait(400);mark(r[2],'ok','4 styles');
+   await progress(c,900);c.say('bb a','✅ Saved. The menus are updated.');}],
+  ['Sources',async function(c){
+   c.say('bb q','EQ · Low cut · Hip-hop');await c.wait(700);
+   var a=c.say('bb a','Vocals: 90–120 Hz. Leave the 808 unfiltered.<span class="cite">[1] Note: high-pass filtering</span>');await c.wait(900);
+   var r=rows(c,[['1 · Note: high-pass filtering','note'],['2 · Presets: send levels','preset'],['3 · Tutorial: pre-delay','tutorial']]);
+   mark(r[0],'ok','used');await c.wait(500);c.note('Every point shows where it came from','ok');pop(a.querySelector('.cite'));}],
+  ['No guessing',async function(c){
+   c.note('A style with no note yet');
+   var r=rows(c,[['Reverb · Decay · Jazz','no note']]);await c.wait(700);mark(r[0],'warn','no note');
+   await c.wait(500);c.say('bb a unk','No note for Jazz yet. Showing the general guidance.');await c.wait(900);
+   c.note('Nothing is invented','ok');}]
+ ],
  daily:[
   ['Albums',async function(c){
    c.note('➕ Add update · send up to 10 photos');
