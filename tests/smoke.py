@@ -7,8 +7,8 @@ html = (ROOT / "index.html").read_text(encoding="utf-8")
 errors = []
 
 # --- static checks ---
-# External links: Telegram demo bots, and the plugin guide web demo.
-ALLOWED_LINKS = ("https://t.me/", "https://plugin-guide.onrender.com")
+# External links: Telegram demo bots, and the plugin guide and neurodocs web demos.
+ALLOWED_LINKS = ("https://t.me/", "https://plugin-guide.onrender.com", "https://neurodocs-5238.onrender.com")
 if len(html.encode()) > 150_000:
     errors.append("index.html over 150 KB budget")
 for tag in ('<meta charset', 'name="viewport"', '<title>', 'name="description"'):
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
         pg.on("console", lambda m: m.type == "error" and logs.append(f"console: {m.text}"))
         pg.on("requestfailed", lambda r: logs.append(f"requestfailed: {r.url}"))
         pg.goto(url); pg.wait_for_timeout(2500)
-        for cid in ("faq", "rag", "daily", "support", "guide"):
+        for cid in ("faq", "rag", "daily", "support", "guide", "neuro"):
             if pg.locator(f"#{cid}").count() != 1:
                 errors.append(f"[{w}] missing #{cid}")
         sw = pg.evaluate("document.documentElement.scrollWidth")
@@ -64,7 +64,7 @@ with sync_playwright() as pw:
             print(f"WARN [{w}] horizontal overflow: scrollWidth {sw}")
             if "--strict-overflow" in sys.argv:
                 errors.append(f"[{w}] horizontal overflow {sw}")
-        for cid in ("faq", "rag", "daily", "support", "guide"):
+        for cid in ("faq", "rag", "daily", "support", "guide", "neuro"):
             pg.click(f'nav.top a[data-t="{cid}"]'); pg.wait_for_timeout(600)
             shown = pg.evaluate("[...document.querySelectorAll('.card')].filter(c=>c.offsetParent).map(c=>c.id)")
             if shown != [cid]:

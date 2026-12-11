@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className="js"</script>
 <title>Freelance Portfolio · AI Bots &amp; Tools</title>
-<meta name="description" content="Animated showcase of freelance projects: FAQ bot, RAG bot, support assistant, scheduled daily updates and a menu-driven plugin guide. Demo data only.">
+<meta name="description" content="Animated showcase of freelance projects: FAQ bot, RAG bot, support assistant, scheduled daily updates, a menu-driven plugin guide and a document Q&amp;A web app. Demo data only.">
 <style>
 :root{--bg:#0e1116;--card:#161b22;--line:#262d38;--text:#e6edf3;--mute:#8b96a5;--acc:#4da3ff;--ok:#3fb68b;--amber:#e0a030;--bubble:#1f2a38;--pg:#e8edf4}
 @media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--line:#dde3ea;--text:#14202e;--mute:#5b6b7c;--acc:#1569d6;--ok:#17855f;--amber:#b87400;--bubble:#e8eff7;--pg:#ffffff}}
@@ -233,6 +233,17 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 .gl.wt{border:1px solid var(--amber);background:rgba(224,160,48,.1);border-radius:8px;padding:6px 8px}
 .gl i.rf{font-style:normal;margin-left:5px;padding:0 6px;border-radius:99px;font-size:10px;background:rgba(77,163,255,.2);color:var(--acc)}
 .gl.sr2{color:var(--mute)}
+/* Neurodocs */
+.demo.nd{height:440px;display:flex;flex-direction:column;overflow:hidden}
+.ndbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:12px;flex-wrap:wrap}
+.ndbar .nds{color:var(--mute)}.ndbar .nds b{color:var(--amber)}
+.ndup{margin:10px 10px 0;border:1.5px dashed var(--line);border-radius:12px;padding:11px;text-align:center;color:var(--mute);font-size:12px;transition:border-color .25s,background .25s,color .25s}
+.ndup.done{display:none}
+.ndup.on{border-color:var(--acc);background:rgba(77,163,255,.12);color:var(--text)}
+.ndf{margin:6px 10px 0;display:flex;flex-direction:column;gap:4px}
+.nfile{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--ok);border-radius:10px;padding:5px 10px;background:var(--card);font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.nfile.in{opacity:1;transform:none}.nfile small{color:var(--mute)}
+.ndchat{flex:1;overflow:hidden;padding:10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
 /* Telegram simulator */
 .demo.tg{height:380px;display:flex;flex-direction:column;font-size:13px}
 .tgh2{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}
@@ -315,11 +326,11 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <body>
 <div id="prog"></div>
 <nav class="top" aria-label="Sections"><div class="in">
-<a href="#" data-t="">All bots</a><a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a><a href="#guide" data-t="guide">Plugin guide</a>
+<a href="#" data-t="">All bots</a><a href="#faq" data-t="faq">FAQ</a><a href="#rag" data-t="rag">RAG</a><a href="#daily" data-t="daily">Daily</a><a href="#support" data-t="support">Support</a><a href="#guide" data-t="guide">Plugin guide</a><a href="#neuro" data-t="neuro">Neurodocs</a>
 </div></nav>
 <header>
 <h1>AI &amp; automation bots and tools</h1>
-<p>Five freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
+<p>Six freelance projects, shown with animated mock demos. No client code, names or data appear on this page.</p>
 </header>
 <main>
 
@@ -329,6 +340,7 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <div class="tile"><i class="tga" aria-hidden="true">🗓</i><h2>Daily Update Bot</h2><p>Posts scheduled updates to your chats.</p><div class="acts"><a class="try" href="#daily">Open demo</a><a class="alt" href="https://t.me/TgDailyupdatebot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
 <div class="tile"><i class="tga" aria-hidden="true">🎧</i><h2>Support Assistant</h2><p>Order lookup and live agent handoff.</p><div class="acts"><a class="try" href="#support">Open demo</a><a class="alt" href="https://t.me/SuportAssistantbot" target="_blank" rel="noopener">Telegram ↗</a></div></div>
 <div class="tile"><i class="tga" aria-hidden="true">🎚</i><h2>Plugin Guide</h2><p>Menu-driven mixing advice from your own notes.</p><div class="acts"><a class="try" href="#guide">Open demo</a><a class="alt" href="https://plugin-guide.onrender.com" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+<div class="tile"><i class="tga" aria-hidden="true">🧠</i><h2>Neurodocs</h2><p>Upload study files, ask questions, get cited answers.</p><div class="acts"><a class="try" href="#neuro">Open demo</a><a class="alt" href="https://neurodocs-5238.onrender.com" target="_blank" rel="noopener">Live app ↗</a></div></div>
 </section>
 
 <article class="card" id="faq">
@@ -478,6 +490,30 @@ nav.top a.on{color:var(--text);background:var(--card);border-color:var(--line)}
 <div class="info">
 <div class="tags"><span>Python</span><span>Tornado</span><span>Markdown notes</span><span>Postgres</span></div>
 <ul class="built"><li>Menus for plugin, setting and style: nothing to type</li><li>Answers built only from your own notes, presets and tutorials</li><li>Numbered sources on every point; says so when a style has no note</li><li>Upload, check and replace notes from the browser</li><li>Notes kept in Postgres, free-tier hosting</li></ul>
+</div>
+</article>
+
+<article class="card" id="neuro">
+<h2>Neurodocs</h2>
+<p>A web app for studying from your own files. Upload a PDF, Word or text file, ask questions, and get short answers that cite the page or section. Access is by temporary pass: use Request access on the first screen.</p>
+<a class="try" href="https://neurodocs-5238.onrender.com" target="_blank" rel="noopener">Try the live app ↗</a>
+<div class="panels">
+<section class="panel"><h3>How it works</h3>
+<div class="demo nd" aria-label="Animated neurodocs demo">
+<div class="ndbar"><span><b>neurodocs</b></span><span class="nds"><b id="ndt">60</b> min · <b id="ndq">12</b> questions · <b id="ndu">4</b> uploads</span></div>
+<div class="ndup" id="ndup">Drop a file here or tap to choose</div>
+<div class="ndf" id="ndf"></div>
+<div class="ndchat" id="ndchat"></div>
+<div class="inp"><span id="ndinp"></span><i class="send" id="ndsend">➤</i></div>
+</div>
+</section>
+<section class="panel"><h3>Features</h3>
+<div class="demo reel" data-reel="neuro" aria-label="More neurodocs features, animated"><div class="tabs"></div><div class="stage"></div></div>
+</section>
+</div>
+<div class="info">
+<div class="tags"><span>Python</span><span>Tornado</span><span>LangChain</span><span>Postgres</span></div>
+<ul class="built"><li>Upload PDF, Word, Markdown or text files</li><li>Short answers that cite the page or section, and a plain "not sure" when the files do not cover it</li><li>Temporary access passes: one browser, one hour, own question and upload allowance</li><li>Request-access form; the owner approves from an admin page</li><li>Private workspace per visitor; idle files are deleted automatically</li><li>Per-IP limits; questions with no answer are not counted</li></ul>
 </div>
 </article>
 
@@ -728,7 +764,36 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
  }
 })();
 
-/* ---------- one page per bot (#faq, #rag, #daily, #support, #guide) ---------- */
+/* ---------- Neurodocs ---------- */
+(async function(){
+ var demo=document.querySelector('.demo.nd');if(!demo)return;
+ var chat=document.getElementById('ndchat'),inp=document.getElementById('ndinp'),snd=document.getElementById('ndsend'),up=document.getElementById('ndup'),fl=document.getElementById('ndf'),nq=document.getElementById('ndq'),nu=document.getElementById('ndu'),nt=document.getElementById('ndt');
+ var VG=watchVis(demo);
+ var C=[
+  {f:'biology-notes.pdf',m:'12 pages',q:'What does the mitochondria do?',a:'It makes most of the cell’s ATP, its usable energy.',s:'biology-notes.pdf, p. 4'},
+  {f:'history-week3.docx',m:'6 sections',q:'When did the treaty end the war?',a:'The treaty was signed in 1648 and ended the war.',s:'history-week3.docx, section 2'}
+ ];
+ var n=0;
+ async function ask(text){await typeInto(inp,text,26);await sleep(250);snd.classList.add('go');await sleep(300);snd.classList.remove('go');inp.textContent='';return bubble(chat,'q',text);}
+ while(true){
+  var c=C[n%C.length];n++;await VG.gate();
+  chat.innerHTML='';fl.innerHTML='';up.classList.remove('done');inp.textContent='';nq.textContent='12';nu.textContent='4';nt.textContent='60';
+  await sleep(700);
+  up.classList.add('on');await sleep(900);
+  var f=document.createElement('div');f.className='nfile';f.innerHTML='<span>📄 '+c.f+'</span><small>'+c.m+'</small>';fl.appendChild(f);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){f.classList.add('in')})});
+  nu.textContent='3';pop(nu);up.classList.remove('on');await sleep(700);up.classList.add('done');await sleep(300);
+  await ask(c.q);
+  var d=bubble(chat,'a','<span class="dots"><i></i><i></i><i></i></span>');await sleep(900);
+  d.innerHTML=c.a+'<span class="cite">📎 '+c.s+'</span>';nq.textContent='11';pop(nq);pop(d.querySelector('.cite'));await sleep(2200);
+  await ask('Who won the 1998 World Cup?');
+  var u=bubble(chat,'a unk','I’m not sure: that isn’t in the documents I have.');await sleep(500);
+  bubble(chat,'a','<span class="cite" style="margin:0">No answer, so it is not counted: 11 questions left.</span>');pop(nq);
+  await sleep(3200);
+ }
+})();
+
+/* ---------- one page per bot (#faq, #rag, #daily, #support, #guide, #neuro) ---------- */
 (function(){
  var cards=[].slice.call(document.querySelectorAll('.card')),links=[].slice.call(document.querySelectorAll('nav.top a[data-t]'));
  function route(){
@@ -877,6 +942,27 @@ function stampShow(el){if(el&&el.animate)el.animate([{opacity:0,transform:'rotat
    var r=rows(c,[['Reverb · Decay · Jazz','no note']]);await c.wait(700);mark(r[0],'warn','no note');
    await c.wait(500);c.say('bb a unk','No note for Jazz yet. Showing the general guidance.');await c.wait(900);
    c.note('Nothing is invented','ok');}]
+ ],
+ neuro:[
+  ['Access pass',async function(c){
+   c.note('Owner opens the admin page');
+   var m=c.add('menu','<span>➕ New pass</span><span>Requests</span>');await c.wait(700);await press(c,m.firstChild);
+   var code=c.add('code','');await c.type(code,'H4KP-9QWT-2M');c.note('Shown once · one browser · 1 hour','ok');await c.wait(900);
+   var r=rows(c,[['Questions','12'],['Uploads','4'],['Time','60 min']]);
+   for(var i=0;i<r.length;i++){await c.wait(300);mark(r[i],'ok',['12','4','60 min'][i]);}}],
+  ['Request access',async function(c){
+   c.note('A visitor without a code');c.say('bb q','Request access: Alex · alex@example.com');await c.wait(900);
+   var r=rows(c,[['Alex','pending']]);await c.wait(800);mark(r[0],'go','owner reviews…');await c.wait(900);
+   mark(r[0],'ok','approved ✓');c.note('A pass link is made for Alex','ok');}],
+  ['Sources',async function(c){
+   c.add('file','<span>📄</span><span><b>biology-notes.pdf</b><small>12 pages · indexed</small></span>');await c.wait(700);
+   c.say('bb q','What does the mitochondria do?');await c.wait(700);
+   var a=c.say('bb a','It makes most of the cell’s ATP, its usable energy.<span class="cite">📎 biology-notes.pdf, p. 4</span>');await c.wait(900);
+   pop(a.querySelector('.cite'));c.note('Every answer cites the page','ok');}],
+  ['Not in files',async function(c){
+   c.say('bb q','Who won the 1998 World Cup?');await c.wait(800);
+   c.say('bb a unk','I’m not sure: that isn’t in the documents I have.');await c.wait(900);
+   c.note('Not counted against the pass','ok');await c.wait(500);c.note('Nothing is invented');}]
  ],
  daily:[
   ['Albums',async function(c){
